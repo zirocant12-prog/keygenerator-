@@ -227,6 +227,30 @@
       }
     }
 
+    @keyframes stepPulseFlash {
+      0% {
+        background: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 0 26px rgba(255, 255, 255, 0.55);
+        transform: scale(1.015);
+      }
+      100% {
+        background: var(--glass-card);
+        box-shadow: none;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x, 0px), 170px, 0) rotate(360deg) scale(0.75);
+      }
+    }
+
     @keyframes popupBackdropIn {
       0% { opacity: 0; backdrop-filter: blur(0px); }
       100% { opacity: 1; backdrop-filter: blur(9px); }
@@ -315,6 +339,24 @@
       pointer-events: none;
     }
 
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: 24%;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--white-solid);
+      animation: confettiFall 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
     .corner-mark {
       position: absolute;
       width: 12px;
@@ -338,6 +380,13 @@
       animation: itemStagger 0.45s ease both;
     }
 
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .top-actions {
       display: flex;
       align-items: center;
@@ -358,6 +407,40 @@
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid var(--glass-border);
       color: var(--text-main);
+    }
+
+    .backend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-soft);
+    }
+
+    .backend-pill.online {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+    }
+
+    .backend-pill.offline {
+      border-color: var(--warn-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .backend-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
     .live-dot {
@@ -590,7 +673,6 @@
       margin-right: 7px;
     }
 
-    /* Ultra-Animated Warning Pop-Up Modal */
     .warn-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -823,11 +905,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.9px;
       text-transform: uppercase;
+      flex-wrap: wrap;
+    }
+
+    .session-est-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+
+    .session-est-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .segmented-checkpoints {
@@ -984,6 +1089,10 @@
       animation: nextStepHighlight 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    .step-card.pulse-completed {
+      animation: stepPulseFlash 0.9s ease both;
+    }
+
     .step-card.done {
       border-color: rgba(255, 255, 255, 0.32);
       opacity: 0.88;
@@ -1014,6 +1123,25 @@
       color: var(--text-soft);
       margin-top: 2px;
       overflow-wrap: anywhere;
+    }
+
+    .dwell-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--text-main);
+    }
+
+    .dwell-pill.ready {
+      background: var(--white-solid);
+      color: var(--black-ink);
+      border-color: var(--white-solid);
     }
 
     .step-btn-group {
@@ -1317,6 +1445,29 @@
       flex: 1 1 auto;
     }
 
+    .key-validity-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 11px;
+      opacity: 0.85;
+      overflow-wrap: anywhere;
+    }
+
+    .live-validity-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--text-main);
+    }
+
     .login-guide-box {
       margin-top: 12px;
       padding: 12px;
@@ -1352,6 +1503,118 @@
       margin-top: 10px;
     }
 
+    .history-card {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      animation: itemStagger 0.4s ease both;
+      min-width: 0;
+    }
+
+    .history-card.show {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-filters {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .filter-chip {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--white-solid);
+      color: var(--black-ink);
+      border-color: var(--white-solid);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(5, 6, 9, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      min-width: 0;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .history-key-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    .history-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .history-badge {
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .history-badge.active {
+      background: var(--white-solid);
+      color: var(--black-ink);
+      border-color: var(--white-solid);
+    }
+
     .status-msg {
       margin-top: 12px;
       font-size: 12px;
@@ -1360,6 +1623,29 @@
       min-height: 18px;
       letter-spacing: 0.2px;
       line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .security-card {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: itemStagger 0.59s 0.19s ease both;
+    }
+
+    .security-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-soft);
+      line-height: 1.42;
       overflow-wrap: anywhere;
     }
 
@@ -1424,7 +1710,8 @@
         grid-template-columns: 1fr;
       }
 
-      .key-row {
+      .key-row,
+      .history-item {
         flex-direction: column;
         align-items: stretch;
       }
@@ -1460,7 +1747,6 @@
   <div class="scan-grid"></div>
   <div class="ambient-beam" aria-hidden="true"></div>
 
-  <!-- 10,000x Animated Warning Pop-Up Modal -->
   <div class="warn-modal-backdrop" id="warnModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="warnModalTitle">
     <div class="warn-modal-card" id="warnModalCard">
       <div class="warn-modal-top">
@@ -1481,7 +1767,6 @@
     </div>
   </div>
 
-  <!-- Report / Support Modal -->
   <div class="warn-modal-backdrop" id="supportModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
     <div class="warn-modal-card" id="supportModalCard">
       <div class="warn-modal-top">
@@ -1502,14 +1787,18 @@
     </div>
   </div>
 
-  <main class="shell">
+  <main class="shell" id="mainShell">
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
     <span class="corner-mark tl" aria-hidden="true"></span>
     <span class="corner-mark tr" aria-hidden="true"></span>
     <span class="corner-mark bl" aria-hidden="true"></span>
     <span class="corner-mark br" aria-hidden="true"></span>
 
     <div class="top-bar">
-      <span class="badge"><span class="live-dot"></span>24-Hour Access Pass</span>
+      <div class="top-badges">
+        <span class="badge"><span class="live-dot"></span>24-Hour Access Pass</span>
+        <span class="backend-pill" id="backendStatusPill"><span class="backend-dot"></span><span id="backendStatusText">BACKEND: CHECKING</span></span>
+      </div>
       <div class="top-actions">
         <button class="sound-btn" id="resetCheckpointsBtn" type="button">RESET CHECKPOINTS</button>
         <button class="sound-btn" id="supportQuickBtn" type="button">SUPPORT / REPORT</button>
@@ -1564,7 +1853,7 @@
       </div>
       <div class="status-right-group">
         <span class="status-tag-pill" id="keyStatusTag">24H KEY • READY FOR LOGIN</span>
-        <span class="status-sub-hint" id="keyStatusSubHint">24-hour pass available after 4 checkpoints</span>
+        <span class="status-sub-hint" id="keyStatusSubHint">24-hour validity after 4 checkpoints</span>
       </div>
     </div>
 
@@ -1587,6 +1876,10 @@
       <div class="overall-progress-head">
         <span id="overallProgressLabel">Overall Checkpoints: 0 / 4 Done</span>
         <span id="overallProgressPct">0%</span>
+      </div>
+      <div class="session-est-row">
+        <span id="sessionStepEstimateText">Est. Remaining: ~2m 40s (4 steps)</span>
+        <span class="session-est-badge" id="sessionTotalBudgetBadge">Total: 160s</span>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="overallProgressFill" style="width:0%;"></div>
@@ -1629,7 +1922,10 @@
         <span class="key-code" id="generatedKeyText">-</span>
         <button class="btn solid-btn" id="copyKeyBtn" type="button">COPY</button>
       </div>
-      <div style="font-size:11px; opacity:0.68; margin-top:8px; overflow-wrap:anywhere;" id="expiryText">Valid for 24 hours.</div>
+      <div class="key-validity-meta">
+        <span id="expiryText">Expires at: -</span>
+        <span class="live-validity-chip" id="keyBoxLiveRemaining">Remaining: 24h 00m 00s</span>
+      </div>
 
       <div class="login-guide-box">
         <div class="login-guide-title">How To Use Your Key In Codex Login</div>
@@ -1640,8 +1936,31 @@
         </ul>
         <div class="login-guide-actions">
           <button class="btn solid-btn" id="quickCopyAndGoBtn" type="button">QUICK COPY + GO TO CODEX LOGIN</button>
+          <button class="btn" id="copyLoaderAndKeyBtn" type="button">COPY LOADER + KEY</button>
         </div>
       </div>
+    </div>
+
+    <div class="history-card" id="historyCard" aria-label="Last generated keys log">
+      <div class="history-head">
+        <span class="loader-label">Key History (Last Keys Log)</span>
+        <button class="btn" id="clearHistoryBtn" type="button">CLEAR LOG</button>
+      </div>
+      <div class="history-filters" id="historyFilters">
+        <button class="filter-chip active" type="button" data-filter="ALL">ALL</button>
+        <button class="filter-chip" type="button" data-filter="ACTIVE">ACTIVE</button>
+        <button class="filter-chip" type="button" data-filter="EXPIRED">EXPIRED/REVOKED</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+
+    <div class="security-card" aria-label="Security and anti-abuse notes">
+      <span class="loader-label">Security & Anti-Abuse Notes</span>
+      <ul class="security-list">
+        <li>• <strong>Minimum Dwell & Sequence Guard:</strong> Each checkpoint requires opening YouTube (minimum 4s visit), completing Like/Comment/Subscribe checks, and finishing step timers in order.</li>
+        <li>• <strong>Clock-Drift & Anti-Tamper:</strong> Wall-clock vs. performance-clock drift and altered storage signatures trigger automatic resets/re-syncs.</li>
+        <li>• <strong>24-Hour Single-Key Lock & Backend Auth:</strong> Keep `/api/generate-key`, `/api/check-key`, and `/api/redeem-key` enforced server-side so client signals cannot be spoofed.</li>
+      </ul>
     </div>
 
     <div class="support-card">
@@ -1700,10 +2019,12 @@
     const YT_STEPS_STORAGE_KEY = "codex_yt_4steps_v3";
     const FLOW_STATE_STORAGE_KEY = "codex_checkpoint_flow_v1";
     const STATS_STORAGE_KEY = "codex_key_stats_v1";
+    const KEY_HISTORY_STORAGE_KEY = "codex_key_history_v1";
     const ANTI_ABUSE_SALT = "CDX_SHIELD_2026_V8";
     const KEY_DURATION_SEC = 24 * 60 * 60;
     const MIN_YT_DWELL_MS = 4000;
     const MAX_ALLOWED_DRIFT_MS = 2500;
+    const MAX_KEY_HISTORY = 8;
 
     window.addEventListener("scroll", () => {
       document.documentElement.style.setProperty("--scroll-y", `${window.scrollY || 0}px`);
@@ -1712,6 +2033,50 @@
     const bgVideo = document.getElementById("bgVideo");
     const soundBtn = document.getElementById("soundBtn");
     const resetCheckpointsBtn = document.getElementById("resetCheckpointsBtn");
+    const backendStatusPill = document.getElementById("backendStatusPill");
+    const backendStatusText = document.getElementById("backendStatusText");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const keyBoxLiveRemaining = document.getElementById("keyBoxLiveRemaining");
+    const copyLoaderAndKeyBtn = document.getElementById("copyLoaderAndKeyBtn");
+    const historyFilters = document.getElementById("historyFilters");
+
+    let activeHistoryFilter = "ALL";
+    let lastCompletedStepPulseIdx = null;
+    let dwellTickerId = null;
+
+    function setBackendStatus(mode) {
+      if (!backendStatusPill || !backendStatusText) return;
+      backendStatusPill.classList.remove("online", "offline");
+      if (mode === "online") {
+        backendStatusPill.classList.add("online");
+        backendStatusText.textContent = "BACKEND: ONLINE";
+      } else if (mode === "offline") {
+        backendStatusPill.classList.add("offline");
+        backendStatusText.textContent = "OFFLINE / LOCAL MODE";
+      } else {
+        backendStatusText.textContent = "BACKEND: CHECKING";
+      }
+    }
+
+    function triggerConfettiBurst(count = 22) {
+      if (!confettiLayer) return;
+      confettiLayer.innerHTML = "";
+      for (let i = 0; i < count; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        const leftPct = 10 + Math.random() * 80;
+        const driftX = (Math.random() - 0.5) * 140;
+        const delayMs = Math.random() * 140;
+        piece.style.left = `${leftPct}%`;
+        piece.style.setProperty("--drift-x", `${driftX.toFixed(0)}px`);
+        piece.style.animationDelay = `${delayMs.toFixed(0)}ms`;
+        piece.style.opacity = String(0.65 + Math.random() * 0.35);
+        confettiLayer.appendChild(piece);
+      }
+      setTimeout(() => {
+        if (confettiLayer) confettiLayer.innerHTML = "";
+      }, 1400);
+    }
 
     function playTone(freq = 660, duration = 0.09) {
       if (bgVideo && bgVideo.muted) return;
@@ -1777,6 +2142,8 @@
     const keyStatusSubHint = document.getElementById("keyStatusSubHint");
     const overallProgressLabel = document.getElementById("overallProgressLabel");
     const overallProgressPct = document.getElementById("overallProgressPct");
+    const sessionStepEstimateText = document.getElementById("sessionStepEstimateText");
+    const sessionTotalBudgetBadge = document.getElementById("sessionTotalBudgetBadge");
     const overallProgressFill = document.getElementById("overallProgressFill");
     const segmentedCheckpoints = document.getElementById("segmentedCheckpoints");
 
@@ -1813,6 +2180,10 @@
     const expiryText = document.getElementById("expiryText");
     const copyKeyBtn = document.getElementById("copyKeyBtn");
     const quickCopyAndGoBtn = document.getElementById("quickCopyAndGoBtn");
+
+    const historyCard = document.getElementById("historyCard");
+    const historyList = document.getElementById("historyList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 
     const lockBanner = document.getElementById("lockBanner");
     const keyRecordTitle = document.getElementById("keyRecordTitle");
@@ -1861,6 +2232,7 @@
     let humanInteractionSignals = 0;
     let lastInteractionPerf = 0;
     let botLikeIntervalCount = 0;
+    let revokedKeySet = new Set();
 
     function recordHumanSignal() {
       const nowPerf = performance.now();
@@ -1876,6 +2248,169 @@
 
     document.addEventListener("pointerdown", recordHumanSignal, { passive: true });
     document.addEventListener("keydown", recordHumanSignal, { passive: true });
+
+    let keyHistoryEntries = [];
+
+    function formatDurationShort(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      if (m <= 0) return `${rem}s`;
+      return `${m}m ${String(rem).padStart(2, "0")}s`;
+    }
+
+    function loadKeyHistory() {
+      try {
+        const raw = localStorage.getItem(KEY_HISTORY_STORAGE_KEY);
+        if (!raw) {
+          keyHistoryEntries = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.items) || !parsed.sig) {
+          localStorage.removeItem(KEY_HISTORY_STORAGE_KEY);
+          keyHistoryEntries = [];
+          return;
+        }
+        if (!verifyDynamicTamperSig(parsed.items, parsed.sig)) {
+          localStorage.removeItem(KEY_HISTORY_STORAGE_KEY);
+          keyHistoryEntries = [];
+          return;
+        }
+        keyHistoryEntries = parsed.items
+          .filter((it) => it && typeof it.key === "string" && it.key.length > 0)
+          .slice(0, MAX_KEY_HISTORY);
+      } catch (_) {
+        keyHistoryEntries = [];
+      }
+    }
+
+    function saveKeyHistory() {
+      try {
+        const trimmed = keyHistoryEntries.slice(0, MAX_KEY_HISTORY);
+        const sig = computeDynamicTamperSig(trimmed);
+        localStorage.setItem(KEY_HISTORY_STORAGE_KEY, JSON.stringify({ items: trimmed, sig }));
+      } catch (_) {}
+    }
+
+    function addKeyToHistory(keyStr, expiresAtSec, createdAtSec = null) {
+      if (!keyStr || typeof keyStr !== "string") return;
+      const nowSec = Math.floor(Date.now() / 1000);
+      const expSec = Number(expiresAtSec) || (nowSec + KEY_DURATION_SEC);
+      const crtSec = Number(createdAtSec) || nowSec;
+      keyHistoryEntries = keyHistoryEntries.filter((it) => it.key !== keyStr);
+      keyHistoryEntries.unshift({
+        key: keyStr,
+        expiresAt: expSec,
+        createdAt: crtSec,
+      });
+      keyHistoryEntries = keyHistoryEntries.slice(0, MAX_KEY_HISTORY);
+      saveKeyHistory();
+      renderKeyHistory();
+    }
+
+    function getHistoryItemStatus(entry) {
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (revokedKeySet.has(entry.key)) return "REVOKED";
+      if (Number(entry.expiresAt) > nowSec) return "ACTIVE";
+      return "EXPIRED";
+    }
+
+    function renderKeyHistory() {
+      if (!historyCard || !historyList) return;
+      if (!keyHistoryEntries.length) {
+        historyCard.classList.remove("show");
+        historyList.innerHTML = "";
+        return;
+      }
+
+      historyCard.classList.add("show");
+      historyList.innerHTML = "";
+
+      const filtered = keyHistoryEntries.filter((entry) => {
+        const st = getHistoryItemStatus(entry);
+        if (activeHistoryFilter === "ACTIVE") return st === "ACTIVE";
+        if (activeHistoryFilter === "EXPIRED") return st !== "ACTIVE";
+        return true;
+      });
+
+      if (!filtered.length) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "history-sub";
+        emptyEl.textContent = `No ${activeHistoryFilter.toLowerCase()} keys in log.`;
+        historyList.appendChild(emptyEl);
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const status = getHistoryItemStatus(entry);
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+
+        const codeEl = document.createElement("span");
+        codeEl.className = "history-key-text";
+        codeEl.textContent = entry.key;
+
+        const subEl = document.createElement("div");
+        subEl.className = "history-sub";
+
+        const badge = document.createElement("span");
+        badge.className = "history-badge" + (status === "ACTIVE" ? " active" : "");
+        badge.textContent = status;
+
+        const timeLabel = document.createElement("span");
+        const expStr = new Date(Number(entry.expiresAt) * 1000).toLocaleString();
+        timeLabel.textContent = status === "ACTIVE" ? `Exp: ${expStr}` : `Logged: ${new Date(Number(entry.createdAt) * 1000).toLocaleDateString()}`;
+
+        subEl.appendChild(badge);
+        subEl.appendChild(timeLabel);
+        meta.appendChild(codeEl);
+        meta.appendChild(subEl);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn";
+        copyBtn.textContent = "COPY";
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(entry.key);
+            copyBtn.textContent = "COPIED";
+            statusMsg.textContent = `Copied ${entry.key} from key history!`;
+            setTimeout(() => { copyBtn.textContent = "COPY"; }, 1400);
+          } catch (_) {
+            statusMsg.textContent = "Unable to copy key automatically.";
+          }
+        };
+
+        row.appendChild(meta);
+        row.appendChild(copyBtn);
+        historyList.appendChild(row);
+      });
+    }
+
+    if (historyFilters) {
+      historyFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-chip");
+        if (!btn) return;
+        activeHistoryFilter = btn.dataset.filter || "ALL";
+        historyFilters.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.classList.toggle("active", chip === btn);
+        });
+        renderKeyHistory();
+      });
+    }
+
+    clearHistoryBtn.addEventListener("click", () => {
+      keyHistoryEntries = [];
+      try {
+        localStorage.removeItem(KEY_HISTORY_STORAGE_KEY);
+      } catch (_) {}
+      renderKeyHistory();
+      statusMsg.textContent = "Cleared local key history log.";
+    });
 
     function triggerTamperReset(reasonMessage) {
       if (isLockedByActiveKey) return;
@@ -1934,11 +2469,10 @@
 
     function syncResetButtonState() {
       if (!resetCheckpointsBtn) return;
-      const canReset = !isLockedByActiveKey && !timerId && (currentStep > 0 || remaining < STEP_CONFIG[0].seconds || ytStepState.some((s) => s.opened || s.liked || s.commented || s.subscribed));
       resetCheckpointsBtn.disabled = isLockedByActiveKey;
       resetCheckpointsBtn.title = isLockedByActiveKey
         ? "Blocked while an active 24h key is locked"
-        : (canReset ? "Reset current checkpoint progress" : "No checkpoint progress to reset");
+        : "Reset checkpoint progress";
     }
 
     function updateKeyStatusOverview(mode, detailText = "") {
@@ -2066,6 +2600,11 @@
         applyStatsDisplay();
       }
 
+      if (!navigator.onLine) {
+        setBackendStatus("offline");
+        return;
+      }
+
       try {
         const res = await fetch("/api/redeem-key", {
           method: "POST",
@@ -2078,7 +2617,10 @@
         });
         const data = await res.json();
         if (res.ok && data) {
+          setBackendStatus("online");
           if (data.revoked) {
+            revokedKeySet.add(keyStr);
+            renderKeyHistory();
             clearSavedKeyRecord();
             renderSavedKeyBanner({ key: keyStr, expiresAt: Math.floor(Date.now() / 1000) }, false, true);
             statusMsg.textContent = "KEY REVOKED by backend! Complete checkpoints to generate a new 24h key.";
@@ -2091,7 +2633,9 @@
             syncStatsWithServerAndKey(sGen, sRed, keyStr);
           }
         }
-      } catch (_) {}
+      } catch (_) {
+        setBackendStatus("offline");
+      }
     }
 
     let lastActionTimestamp = 0;
@@ -2199,7 +2743,7 @@
       if (isRapidClickAbuse()) return;
       if (isLockedByActiveKey) {
         openWarningPopup(
-          "Safe reset is blocked while an active 24-hour key is locked! Wait for the active key to expire.",
+          "Safe reset is blocked while an active 24h key is locked! Wait for the active key to expire.",
           ["ACTIVE 24H KEY LOCKED"],
           null,
           "SAFE RESET BLOCKED"
@@ -2299,6 +2843,15 @@
       }
     });
 
+    window.addEventListener("online", () => {
+      loadServerStatus();
+      checkExistingKeyLock();
+    });
+
+    window.addEventListener("offline", () => {
+      setBackendStatus("offline");
+    });
+
     function updateSegmentedCheckpoints() {
       if (!segmentedCheckpoints) return;
       const nodes = segmentedCheckpoints.querySelectorAll(".seg-node");
@@ -2316,6 +2869,25 @@
       });
     }
 
+    function updateSessionEstimate(completedCount) {
+      if (!sessionStepEstimateText || !sessionTotalBudgetBadge) return;
+      const totalBudgetSec = STEP_CONFIG.reduce((acc, s) => acc + Number(s.seconds || 0), 0);
+      sessionTotalBudgetBadge.textContent = `Total: ${totalBudgetSec}s`;
+
+      if (completedCount >= STEP_CONFIG.length) {
+        sessionStepEstimateText.textContent = "Est. Remaining: 0s (Ready to verify)";
+        return;
+      }
+
+      const activeCfg = STEP_CONFIG[completedCount];
+      const currentRem = (remaining > 0 && remaining <= activeCfg.seconds) ? remaining : activeCfg.seconds;
+      const futureSec = STEP_CONFIG.slice(completedCount + 1).reduce((acc, s) => acc + Number(s.seconds || 0), 0);
+      const estLeftSec = currentRem + futureSec;
+      const stepsLeft = STEP_CONFIG.length - completedCount;
+
+      sessionStepEstimateText.textContent = `Est. Remaining: ~${formatDurationShort(estLeftSec)} (${stepsLeft} ${stepsLeft === 1 ? "step" : "steps"} left)`;
+    }
+
     function updateOverallCheckpointIndicator(activeStepPct = 0) {
       const totalSteps = STEP_CONFIG.length;
       const completedCount = Math.max(0, Math.min(totalSteps, currentStep));
@@ -2328,6 +2900,7 @@
       overallProgressLabel.textContent = `Overall Checkpoints: ${completedCount} / ${totalSteps} Done`;
       overallProgressPct.textContent = `${pct}%`;
       overallProgressFill.style.width = `${pct}%`;
+      updateSessionEstimate(completedCount);
       updateSegmentedCheckpoints();
     }
 
@@ -2402,6 +2975,7 @@
         remainingSec: remaining,
         lockedByActiveKey: isLockedByActiveKey,
         hasSavedKey: Boolean(saved && saved.key),
+        historyCount: keyHistoryEntries.length,
         keysGenerated: statsCache.generated,
         keysRedeemed: statsCache.redeemed,
         tabSwitchCount,
@@ -2484,18 +3058,50 @@
       } catch (_) {}
     }
 
+    function getDwellElapsedMs(idx) {
+      const st = ytStepState[idx];
+      if (!st || !st.opened) return 0;
+      if (st.returnedFromYt) return MIN_YT_DWELL_MS;
+      return Math.max(0, Date.now() - Number(st.openedAt || 0));
+    }
+
     function hasVisitedYtEnough(idx) {
       const st = ytStepState[idx];
       if (!st || !st.opened) return false;
       if (st.returnedFromYt) return true;
-      return Date.now() - Number(st.openedAt || 0) >= MIN_YT_DWELL_MS;
+      return getDwellElapsedMs(idx) >= MIN_YT_DWELL_MS;
+    }
+
+    function syncDwellTicker() {
+      const st = ytStepState[currentStep];
+      const needsTicker = !isLockedByActiveKey &&
+        currentStep < STEP_CONFIG.length &&
+        st &&
+        st.opened &&
+        !hasVisitedYtEnough(currentStep);
+
+      if (needsTicker && !dwellTickerId) {
+        dwellTickerId = setInterval(() => {
+          if (!st.opened || hasVisitedYtEnough(currentStep)) {
+            clearInterval(dwellTickerId);
+            dwellTickerId = null;
+          }
+          renderSteps();
+        }, 500);
+      } else if (!needsTicker && dwellTickerId) {
+        clearInterval(dwellTickerId);
+        dwellTickerId = null;
+      }
     }
 
     function getMissingForStep(idx) {
       const st = ytStepState[idx];
       const missing = [];
       if (!st.opened) missing.push("Open YouTube");
-      else if (!hasVisitedYtEnough(idx)) missing.push("Visit YT Video (4s+)");
+      else if (!hasVisitedYtEnough(idx)) {
+        const remDwellSec = Math.max(1, Math.ceil((MIN_YT_DWELL_MS - getDwellElapsedMs(idx)) / 1000));
+        missing.push(`Visit YT Video (${remDwellSec}s)`);
+      }
       if (!st.liked) missing.push("Like");
       if (!st.commented) missing.push("Comment");
       if (!st.subscribed) missing.push("Subscribe");
@@ -2548,10 +3154,18 @@
     }
 
     async function loadServerStatus() {
+      if (!navigator.onLine) {
+        setBackendStatus("offline");
+        return;
+      }
       try {
         const res = await fetch("/api/status", { cache: "no-store" });
         const data = await res.json();
-        if (!res.ok || !data) return;
+        if (!res.ok || !data) {
+          setBackendStatus("offline");
+          return;
+        }
+        setBackendStatus("online");
 
         const serverGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
         const serverRedeemed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
@@ -2573,7 +3187,9 @@
           verifiedBtn.textContent = "KEY GEN PAUSED";
           statusMsg.textContent = "Key generation is temporarily paused by admin.";
         }
-      } catch (_) {}
+      } catch (_) {
+        setBackendStatus("offline");
+      }
     }
 
     function formatHMS(totalSecs) {
@@ -2582,6 +3198,19 @@
       const m = Math.floor((s % 3600) / 60);
       const sec = s % 60;
       return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(sec).padStart(2, "0")}s`;
+    }
+
+    function updateKeyBoxValidityDisplay(expiresAtSec) {
+      if (!keyBoxLiveRemaining) return;
+      const expSec = Number(expiresAtSec || 0);
+      if (!expSec) {
+        keyBoxLiveRemaining.textContent = "Remaining: 24h 00m 00s";
+        return;
+      }
+      const leftSec = Math.max(0, expSec - Math.floor(Date.now() / 1000));
+      keyBoxLiveRemaining.textContent = leftSec > 0
+        ? `Remaining: ${formatHMS(leftSec)}`
+        : "Remaining: EXPIRED";
     }
 
     function getSavedKeyRecord() {
@@ -2624,6 +3253,8 @@
       const expDateStr = new Date(Number(record.expiresAt) * 1000).toLocaleString();
 
       if (isRevoked) {
+        revokedKeySet.add(record.key);
+        renderKeyHistory();
         isLockedByActiveKey = false;
         if (lockInterval) {
           clearInterval(lockInterval);
@@ -2646,6 +3277,7 @@
           verifiedBtn.classList.toggle("ready", allDone);
         }
       } else if (isExpired) {
+        renderKeyHistory();
         isLockedByActiveKey = false;
         updateKeyStatusOverview("EXPIRED", `Expired on ${expDateStr}`);
         stepsContainer.classList.remove("locked");
@@ -2664,6 +3296,7 @@
           verifiedBtn.classList.toggle("ready", allDone);
         }
       } else {
+        addKeyToHistory(record.key, Number(record.expiresAt));
         isLockedByActiveKey = true;
         updateKeyStatusOverview("LOCKED", `Locked until ${expDateStr}`);
         keyBox.classList.remove("show");
@@ -2692,10 +3325,12 @@
       }
 
       syncStatsWithServerAndKey(null, null, record.key);
+      addKeyToHistory(record.key, Number(record.expiresAt));
 
       const updateLockTick = () => {
         const nowSec = Math.floor(Date.now() / 1000);
         const left = Number(record.expiresAt) - nowSec;
+        updateKeyBoxValidityDisplay(Number(record.expiresAt));
 
         if (left <= 0) {
           clearInterval(lockInterval);
@@ -2723,12 +3358,19 @@
       if (!saved) return;
 
       syncStatsWithServerAndKey(null, null, saved.key);
+      addKeyToHistory(saved.key, Number(saved.expiresAt));
 
       const nowSec = Math.floor(Date.now() / 1000);
       if (Number(saved.expiresAt) <= nowSec) {
         renderSavedKeyBanner(saved, true, false);
         statusMsg.textContent = "KEY EXPIRED! Your previous key is still displayed above.";
         renderSteps();
+        return;
+      }
+
+      if (!navigator.onLine) {
+        setBackendStatus("offline");
+        startKeyWatcher(saved);
         return;
       }
 
@@ -2744,6 +3386,7 @@
         });
         const data = await res.json();
         if (res.ok && data) {
+          setBackendStatus("online");
           const sGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
           const sRed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
           syncStatsWithServerAndKey(sGen, sRed, saved.key);
@@ -2761,6 +3404,7 @@
           renderSteps();
         }
       } catch (_) {
+        setBackendStatus("offline");
         startKeyWatcher(saved);
       }
     }
@@ -2773,8 +3417,12 @@
         const isDone = idx < currentStep;
         const isCurrent = idx === currentStep && currentStep < STEP_CONFIG.length;
         const isHighlighted = highlightIdx === idx;
+        const isPulsedDone = lastCompletedStepPulseIdx === idx;
         const ytState = ytStepState[idx];
         const ytReady = isStepYtComplete(idx);
+        const dwellElapsedMs = getDwellElapsedMs(idx);
+        const dwellReady = hasVisitedYtEnough(idx);
+        const dwellSecDisplay = Math.min(4, (dwellElapsedMs / 1000)).toFixed(1);
 
         let progressPct = 0;
         let ringLeftSec = st.seconds;
@@ -2798,15 +3446,19 @@
           "step-card" +
           (isCurrent ? " active" : "") +
           (isDone ? " done" : "") +
-          (isHighlighted ? " next-highlight" : "");
+          (isHighlighted ? " next-highlight" : "") +
+          (isPulsedDone ? " pulse-completed" : "");
         card.dataset.stepIndex = String(idx);
 
         const topRow = document.createElement("div");
         topRow.className = "step-top";
 
         const info = document.createElement("div");
+        const dwellBadgeHtml = isCurrent && ytState.opened
+          ? `<span class="dwell-pill ${dwellReady ? "ready" : ""}">Min Visit Dwell: ${dwellReady ? "4.0s / 4.0s ✓" : `${dwellSecDisplay}s / 4.0s`}</span>`
+          : "";
         info.innerHTML = `
-          <div class="step-title">${st.label}</div>
+          <div class="step-title">${st.label} <span style="font-size:11px; font-weight:700; opacity:0.68;">(${st.seconds}s)</span></div>
           <div class="step-meta">${
             isDone
               ? "Completed & Verified"
@@ -2816,8 +3468,9 @@
                     ? `Timer running: ${remaining}s remaining`
                     : `All YT checks passed — click START (${remaining}s)`
                   : `Locked — Missing: ${getMissingForStep(idx).join(", ")}`
-                : "Locked (Finish previous checkpoint first)"
+                : `Locked (${st.seconds}s step • Finish previous checkpoint first)`
           }</div>
+          ${dwellBadgeHtml}
         `;
 
         const btnGroup = document.createElement("div");
@@ -2905,11 +3558,13 @@
           openLink.href = st.ytUrl;
           openLink.target = "_blank";
           openLink.rel = "noopener noreferrer";
-          openLink.textContent = ytState.opened ? (hasVisitedYtEnough(idx) ? "OPENED YT ✓" : "VISIT YT (4s)") : "OPEN YT";
+          openLink.textContent = ytState.opened
+            ? (dwellReady ? "OPENED YT ✓" : `VISIT YT (${dwellSecDisplay}s/4s)`)
+            : "OPEN YT";
           openLink.onclick = () => {
             if (!isCurrent) return;
             markStepYtOpened(idx);
-            statusMsg.textContent = `${st.label} YouTube opened — watch/interact, then check Like, Comment, and Subscribe.`;
+            statusMsg.textContent = `${st.label} YouTube opened — watch/interact (4s min dwell), then check Like, Comment, and Subscribe.`;
           };
 
           ytHead.appendChild(ytLabel);
@@ -2961,8 +3616,8 @@
                 inp.checked = false;
                 suspiciousStrikeCount += 1;
                 openWarningPopup(
-                  `Anti-skip guard: spend at least a few seconds on the YouTube video before checking ${cDef.text}!`,
-                  ["VISIT YOUTUBE VIDEO", cDef.text.toUpperCase()],
+                  `Anti-skip guard: spend at least 4 seconds on the YouTube video before checking ${cDef.text}!`,
+                  ["VISIT YOUTUBE VIDEO (4S)", cDef.text.toUpperCase()],
                   idx,
                   "QUICK-CHECK BLOCKED"
                 );
@@ -3003,6 +3658,7 @@
       });
 
       updateOverallCheckpointIndicator(activeStepRatio);
+      syncDwellTicker();
       syncResetButtonState();
 
       if (isLockedByActiveKey || isServerBlocked) return;
@@ -3034,6 +3690,7 @@
       ytStepState[stepIdx].completedAt = Date.now();
       saveYtSteps();
       currentStep += 1;
+      lastCompletedStepPulseIdx = stepIdx;
       playTone(880, 0.14);
 
       if (currentStep < STEP_CONFIG.length) {
@@ -3045,10 +3702,18 @@
       } else {
         remaining = 0;
         saveFlowState(false);
+        triggerConfettiBurst(26);
         renderSteps();
         verifiedBtn.scrollIntoView({ behavior: "smooth", block: "center" });
         try { verifiedBtn.focus({ preventScroll: true }); } catch (_) {}
       }
+
+      setTimeout(() => {
+        if (lastCompletedStepPulseIdx === stepIdx) {
+          lastCompletedStepPulseIdx = null;
+          renderSteps();
+        }
+      }, 950);
     }
 
     function resumeRunningTimer(stepObj, stepIdx) {
@@ -3186,12 +3851,15 @@
         const data = await res.json();
 
         if (res.status === 429 && data.activeKey && data.expiresAt) {
+          setBackendStatus("online");
           syncStatsWithServerAndKey(null, null, data.activeKey);
+          addKeyToHistory(data.activeKey, Number(data.expiresAt));
           startKeyWatcher({ key: data.activeKey, expiresAt: Number(data.expiresAt) });
           return;
         }
 
         if (!res.ok) throw new Error(data.error || "Failed to generate key.");
+        setBackendStatus("online");
 
         const serverGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
         const serverRedeemed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
@@ -3202,15 +3870,19 @@
         }
 
         saveKeyRecord(data.key, data.expiresAt);
+        addKeyToHistory(data.key, Number(data.expiresAt));
         generatedKeyText.textContent = data.key;
         const expDate = new Date(Number(data.expiresAt) * 1000);
         expiryText.textContent = `Expires at: ${expDate.toLocaleString()}`;
+        updateKeyBoxValidityDisplay(Number(data.expiresAt));
         keyBox.classList.add("show");
+        triggerConfettiBurst(28);
         verifiedBtn.textContent = "VERIFIED ✓";
         statusMsg.textContent = "Unique 24-hour key generated! Tap QUICK COPY + GO TO CODEX LOGIN below.";
         playTone(980, 0.16);
         startKeyWatcher({ key: data.key, expiresAt: Number(data.expiresAt) });
       } catch (err) {
+        if (!navigator.onLine) setBackendStatus("offline");
         suspiciousStrikeCount += 1;
         verifiedBtn.disabled = false;
         verifiedBtn.classList.add("ready");
@@ -3235,6 +3907,20 @@
         }
       });
     }
+
+    copyLoaderAndKeyBtn.addEventListener("click", async () => {
+      const keyVal = generatedKeyText.textContent;
+      if (!keyVal || keyVal === "-") return;
+      const combo = `${LOADSTRING_CODE}\nKey: ${keyVal}`;
+      try {
+        await navigator.clipboard.writeText(combo);
+        copyLoaderAndKeyBtn.textContent = "COPIED BOTH ✓";
+        statusMsg.textContent = "Copied Quick Script Loader + 24H Key together!";
+        setTimeout(() => { copyLoaderAndKeyBtn.textContent = "COPY LOADER + KEY"; }, 1600);
+      } catch (_) {
+        statusMsg.textContent = "Unable to copy automatically.";
+      }
+    });
 
     copySupportInfoBtn.addEventListener("click", async () => {
       try {
@@ -3292,8 +3978,11 @@
       "Active 24-hour key copied to clipboard!"
     );
 
+    setBackendStatus(navigator.onLine ? "checking" : "offline");
     loadLocalStats();
     applyStatsDisplay();
+    loadKeyHistory();
+    renderKeyHistory();
     loadSavedYtSteps();
     loadSavedFlowState();
     renderSteps();
