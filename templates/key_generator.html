@@ -99,6 +99,89 @@
       opacity: 0.45;
     }
 
+    /* Custom Toast Notification Stack */
+    .toast-stack {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(350px, calc(100vw - 28px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(11, 13, 19, 0.94);
+      border: 1px solid var(--glass-border-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: var(--text-main);
+      font-size: 12px;
+      line-height: 1.4;
+      animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-item.leaving {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+
+    .toast-item.warn {
+      border-color: var(--warn-border);
+      background: rgba(18, 12, 16, 0.96);
+    }
+
+    .toast-item.success {
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .toast-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--white-solid);
+      color: var(--black-ink);
+      margin-bottom: 4px;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-main);
+      border-radius: 7px;
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast-close:hover {
+      background: var(--white-solid);
+      color: var(--black-ink);
+    }
+
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     @keyframes verticalBeam {
       0% { top: -4%; }
       100% { top: 104%; }
@@ -544,16 +627,117 @@
       line-height: 1.45;
     }
 
+    /* Auto-Purge / DB Cleanup Status Bar */
+    .purge-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 12px;
+      animation: itemStagger 0.48s 0.07s ease both;
+      font-size: 11px;
+    }
+
+    .purge-status-bar.purged {
+      border-color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .purge-title {
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .purge-detail {
+      color: var(--text-soft);
+      overflow-wrap: anywhere;
+    }
+
+    .purge-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--white-solid);
+      color: var(--black-ink);
+      text-transform: uppercase;
+    }
+
+    /* Auto-Resume / Refresh Web Reminder Banner */
+    .resume-reminder-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid var(--glass-border-strong);
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.06);
+      animation: itemStagger 0.35s ease both;
+    }
+
+    .resume-reminder-banner.show {
+      display: block;
+    }
+
+    .resume-reminder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .resume-reminder-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .resume-reminder-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--white-solid);
+      color: var(--black-ink);
+    }
+
+    .resume-reminder-desc {
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.42;
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .resume-reminder-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
       margin-bottom: 12px;
       animation: itemStagger 0.5s 0.08s ease both;
     }
 
     .stat-pill {
-      padding: 10px 11px;
+      padding: 9px 9px;
       border-radius: 14px;
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
@@ -564,16 +748,17 @@
     }
 
     .stat-label {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--text-soft);
+      overflow-wrap: anywhere;
     }
 
     .stat-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       color: var(--text-main);
       overflow-wrap: anywhere;
@@ -596,6 +781,11 @@
     .format-preview-bar.locked-state {
       border-color: var(--glass-border-strong);
       background: rgba(255, 255, 255, 0.09);
+    }
+
+    .format-preview-bar.expiring-soon {
+      border-color: var(--warn-border);
+      background: rgba(255, 255, 255, 0.13);
     }
 
     .format-code {
@@ -632,6 +822,23 @@
       font-weight: 700;
       color: var(--text-soft);
       overflow-wrap: anywhere;
+    }
+
+    .expiry-alert-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid var(--warn-border);
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--text-main);
+      animation: itemStagger 0.3s ease both;
+    }
+
+    .expiry-alert-box.show {
+      display: block;
     }
 
     .hairline-divider {
@@ -891,6 +1098,66 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    .validator-card {
+      margin-bottom: 14px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      animation: itemStagger 0.52s 0.115s ease both;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .validator-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .key-tester-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(5, 6, 9, 0.62);
+      color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      outline: none;
+    }
+
+    .key-tester-input:focus {
+      border-color: var(--white-solid);
+    }
+
+    .key-tester-input::placeholder {
+      color: rgba(247, 248, 250, 0.42);
+    }
+
+    .validator-result {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-soft);
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(5, 6, 9, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow-wrap: anywhere;
+    }
+
+    .validator-result.valid {
+      border-color: rgba(255, 255, 255, 0.65);
+      color: var(--text-main);
+    }
+
+    .validator-result.invalid {
+      border-color: var(--warn-border);
+      color: var(--text-main);
+    }
+
     .overall-progress-card {
       margin-bottom: 12px;
       padding: 12px 14px;
@@ -984,6 +1251,11 @@
 
     .lock-banner.show {
       display: block;
+    }
+
+    .lock-banner.expiring-soon {
+      border-color: var(--warn-border);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .lock-banner.expired,
@@ -1125,9 +1397,21 @@
       overflow-wrap: anywhere;
     }
 
+    .step-hint {
+      margin-top: 5px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 2px solid rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      color: var(--text-soft);
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
     .dwell-pill {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10.5px;
       font-weight: 800;
@@ -1638,6 +1922,16 @@
       animation: itemStagger 0.59s 0.19s ease both;
     }
 
+    .security-reminder-banner {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 11px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
     .security-list {
       list-style: none;
       display: flex;
@@ -1688,6 +1982,12 @@
       animation: itemStagger 0.62s 0.22s ease both;
     }
 
+    @media (max-width: 520px) {
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 460px) {
       body {
         padding: 12px 10px;
@@ -1702,16 +2002,13 @@
         font-size: 19px;
       }
 
-      .stats-strip {
-        grid-template-columns: 1fr;
-      }
-
       .step-yt-checks {
         grid-template-columns: 1fr;
       }
 
       .key-row,
-      .history-item {
+      .history-item,
+      .validator-row {
         flex-direction: column;
         align-items: stretch;
       }
@@ -1738,6 +2035,8 @@
   </style>
 </head>
 <body>
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
   <div class="bg-video-wrap">
     <video class="bg-video" id="bgVideo" autoplay loop muted playsinline preload="metadata">
       <source src="/bg.mp4" type="video/mp4" />
@@ -1831,6 +2130,30 @@
       </div>
     </div>
 
+    <!-- Auto-Purge / Cleanup Status Indicator UI -->
+    <div class="purge-status-bar" id="purgeStatusBar" role="status" aria-label="Database auto-purge cleanup status">
+      <div>
+        <div class="purge-title" id="purgeStatusTitle">AUTO-PURGE CLEANUP: READY</div>
+        <div class="purge-detail" id="purgeStatusDetail">Expired keys auto-delete from codexKeys so database stays clean.</div>
+      </div>
+      <span class="purge-chip" id="purgeStatusChip">AUTO-DELETE ON EXPIRY</span>
+    </div>
+
+    <!-- Auto-Resume / Refresh Web Reminder Banner -->
+    <div class="resume-reminder-banner" id="resumeReminderBanner" role="region" aria-label="Auto-resume session reminder">
+      <div class="resume-reminder-top">
+        <span class="resume-reminder-title" id="resumeReminderTitle">AUTO-RESUME SESSION DETECTED</span>
+        <span class="resume-reminder-chip" id="resumeReminderChip">CP 1 • 20s LEFT</span>
+      </div>
+      <div class="resume-reminder-desc" id="resumeReminderDesc">
+        Your saved checkpoint progress was restored after refresh/return. Continue from your current step below.
+      </div>
+      <div class="resume-reminder-actions">
+        <button class="btn solid-btn" id="resumeJumpBtn" type="button">GO TO CURRENT STEP</button>
+        <button class="btn" id="resumeDismissBtn" type="button">DISMISS REMINDER</button>
+      </div>
+    </div>
+
     <div class="stats-strip" aria-label="Key usage statistics">
       <div class="stat-pill">
         <span class="stat-label">Keys Generated</span>
@@ -1839,6 +2162,10 @@
       <div class="stat-pill">
         <span class="stat-label">Keys Redeemed</span>
         <span class="stat-value" id="keysRedeemedStat">0</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Expired Auto-Deleted</span>
+        <span class="stat-value" id="keysExpiredAutoDeletedStat">0</span>
       </div>
       <div class="stat-pill">
         <span class="stat-label">Key Status</span>
@@ -1853,8 +2180,13 @@
       </div>
       <div class="status-right-group">
         <span class="status-tag-pill" id="keyStatusTag">24H KEY • READY FOR LOGIN</span>
-        <span class="status-sub-hint" id="keyStatusSubHint">24-hour validity after 4 checkpoints</span>
+        <span class="status-sub-hint" id="keyStatusSubHint">24-hour validity • 1 active key per user</span>
       </div>
+    </div>
+
+    <!-- Key Expiry Alert Threshold Box -->
+    <div class="expiry-alert-box" id="expiryAlertBox" role="alert">
+      <strong>EXPIRY ALERT (&lt; 1 HOUR LEFT):</strong> <span id="expiryAlertText">Your active 24h key is expiring soon. Once expired, it will auto-delete from database and you can generate a new one.</span>
     </div>
 
     <div class="hairline-divider" aria-hidden="true"></div>
@@ -1870,6 +2202,28 @@
         <button class="btn" id="copyLoaderBtn" type="button">COPY SCRIPT</button>
       </div>
       <div class="loader-code" id="loaderCodeText">loadstring(game:HttpGet("https://raw.githubusercontent.com/zirocant12-prog/codexv2zj/refs/heads/main/evade", true))()</div>
+    </div>
+
+    <div class="validator-card" aria-label="Key format validator and quick tester">
+      <div class="loader-head" style="margin-bottom:0;">
+        <span class="loader-label">Key Format Validator & Quick Tester</span>
+        <button class="btn" id="fillSampleKeyBtn" type="button">TEST ACTIVE/SAVED</button>
+      </div>
+      <div class="validator-row">
+        <input
+          type="text"
+          class="key-tester-input"
+          id="keyTesterInput"
+          placeholder="Paste key e.g. CODEX-24H-A1B2C3D4-9E8F"
+          maxlength="32"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn solid-btn" id="validateKeyBtn" type="button">CHECK FORMAT</button>
+      </div>
+      <div class="validator-result" id="keyTesterResult">
+        Format expected: <code>CODEX-24H-XXXXXXXX-XXXX</code> (8 hex chars + 4 hex chars). Enter or test a key to inspect validity.
+      </div>
     </div>
 
     <div class="overall-progress-card">
@@ -1895,9 +2249,9 @@
     <div class="lock-banner" id="lockBanner">
       <div class="lock-title-row">
         <div class="lock-title" id="keyRecordTitle">ACTIVE KEY LOCKED</div>
-        <span class="lock-pill-badge" id="keyRecordBadge">24H LOCK ACTIVE</span>
+        <span class="lock-pill-badge" id="keyRecordBadge">1 ACTIVE KEY / USER</span>
       </div>
-      <div style="font-size:12px; color:var(--text-soft); overflow-wrap:anywhere;" id="keyRecordSub">You already have an active 24-hour key. Wait for it to expire before generating a new one:</div>
+      <div style="font-size:12px; color:var(--text-soft); overflow-wrap:anywhere;" id="keyRecordSub">One active 24-hour key is enforced per user. Wait for expiry or revocation before generating a new one:</div>
       <div class="lock-timer" id="lockCountdown">23h 59m 59s</div>
       <div class="lock-progress-track">
         <div class="lock-progress-fill" id="lockProgressFill"></div>
@@ -1955,11 +2309,14 @@
     </div>
 
     <div class="security-card" aria-label="Security and anti-abuse notes">
-      <span class="loader-label">Security & Anti-Abuse Notes</span>
+      <span class="loader-label">Security & Backend Alignment Notes</span>
+      <div class="security-reminder-banner">
+        <strong>Backend Alignment:</strong> Expired keys are auto-purged from <code>codexKeys</code> on expiry/check while incrementing <code>keysExpiredAutoDeleted</code>. Only 1 active key per user is allowed, and revoked keys are immediately invalidated by the backend.
+      </div>
       <ul class="security-list">
-        <li>• <strong>Minimum Dwell & Sequence Guard:</strong> Each checkpoint requires opening YouTube (minimum 4s visit), completing Like/Comment/Subscribe checks, and finishing step timers in order.</li>
-        <li>• <strong>Clock-Drift & Anti-Tamper:</strong> Wall-clock vs. performance-clock drift and altered storage signatures trigger automatic resets/re-syncs.</li>
-        <li>• <strong>24-Hour Single-Key Lock & Backend Auth:</strong> Keep `/api/generate-key`, `/api/check-key`, and `/api/redeem-key` enforced server-side so client signals cannot be spoofed.</li>
+        <li>• <strong>Auto-Delete on Expiry:</strong> Server cleanup / expiry check removes expired keys from <code>codexKeys</code> and increments <code>keysExpiredAutoDeleted</code>.</li>
+        <li>• <strong>1 Active Key Per User & Revocation:</strong> Backend enforces single active key lock (<code>429</code> / <code>activeKey</code>) and instant revocation (<code>revoked: true</code>).</li>
+        <li>• <strong>Anti-Replay & Clock Guard:</strong> Each checkpoint uses a fresh nonce + elapsed duration check, and server timestamps govern key expiry.</li>
       </ul>
     </div>
 
@@ -1987,29 +2344,34 @@
   <script>
     const LOADSTRING_CODE = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/zirocant12-prog/codexv2zj/refs/heads/main/evade", true))()';
     const SUPPORT_INFO_STR = "Codex Support | Discord: https://discord.gg/7w5N39gHKY | Telegram: https://t.me/jokerbuthoker | YouTube: https://youtube.com/@codexthycntkl";
+    const KEY_REGEX = /^CODEX-24H-[A-F0-9]{8}-[A-F0-9]{4}$/;
 
     const STEP_CONFIG = [
       {
         label: "Checkpoint 1",
         seconds: 20,
+        hint: "Hint: Open Video 1, stay at least 4s, then Like, Comment & Subscribe before starting the 20s timer.",
         ytUrl: "https://youtu.be/nzk-zDXbutY?si=1sgY5-bV8jxr8zPK",
         adUrl: "",
       },
       {
         label: "Checkpoint 2",
         seconds: 50,
+        hint: "Hint: Open Video 2, complete all 3 YT actions, then run the 50s checkpoint timer.",
         ytUrl: "https://youtu.be/IoJTDIiZqBk?si=QKfo3xgzIqdxpzYy",
         adUrl: "",
       },
       {
         label: "Checkpoint 3",
         seconds: 30,
+        hint: "Hint: Open Video 3, finish Like, Comment & Subscribe, then wait out the 30s timer.",
         ytUrl: "https://youtu.be/SgGLSleKbqc?si=YLPZu-b2Guigk5kR",
         adUrl: "",
       },
       {
         label: "Checkpoint 4",
         seconds: 60,
+        hint: "Hint: Final video—complete all YT checks and the 60s timer, then click VERIFIED to claim your 24h key.",
         ytUrl: "https://youtu.be/ViqBrfaGq3E?si=qJ3kKUOrZJo-yvwY",
         adUrl: "",
       },
@@ -2022,6 +2384,7 @@
     const KEY_HISTORY_STORAGE_KEY = "codex_key_history_v1";
     const ANTI_ABUSE_SALT = "CDX_SHIELD_2026_V8";
     const KEY_DURATION_SEC = 24 * 60 * 60;
+    const EXPIRY_ALERT_THRESHOLD_SEC = 3600; // 1 hour alert threshold
     const MIN_YT_DWELL_MS = 4000;
     const MAX_ALLOWED_DRIFT_MS = 2500;
     const MAX_KEY_HISTORY = 8;
@@ -2030,6 +2393,7 @@
       document.documentElement.style.setProperty("--scroll-y", `${window.scrollY || 0}px`);
     }, { passive: true });
 
+    const toastStack = document.getElementById("toastStack");
     const bgVideo = document.getElementById("bgVideo");
     const soundBtn = document.getElementById("soundBtn");
     const resetCheckpointsBtn = document.getElementById("resetCheckpointsBtn");
@@ -2040,9 +2404,106 @@
     const copyLoaderAndKeyBtn = document.getElementById("copyLoaderAndKeyBtn");
     const historyFilters = document.getElementById("historyFilters");
 
+    const purgeStatusBar = document.getElementById("purgeStatusBar");
+    const purgeStatusTitle = document.getElementById("purgeStatusTitle");
+    const purgeStatusDetail = document.getElementById("purgeStatusDetail");
+    const purgeStatusChip = document.getElementById("purgeStatusChip");
+
+    const resumeReminderBanner = document.getElementById("resumeReminderBanner");
+    const resumeReminderTitle = document.getElementById("resumeReminderTitle");
+    const resumeReminderChip = document.getElementById("resumeReminderChip");
+    const resumeReminderDesc = document.getElementById("resumeReminderDesc");
+    const resumeJumpBtn = document.getElementById("resumeJumpBtn");
+    const resumeDismissBtn = document.getElementById("resumeDismissBtn");
+
+    const expiryAlertBox = document.getElementById("expiryAlertBox");
+    const expiryAlertText = document.getElementById("expiryAlertText");
+
+    const keyTesterInput = document.getElementById("keyTesterInput");
+    const validateKeyBtn = document.getElementById("validateKeyBtn");
+    const fillSampleKeyBtn = document.getElementById("fillSampleKeyBtn");
+    const keyTesterResult = document.getElementById("keyTesterResult");
+
     let activeHistoryFilter = "ALL";
     let lastCompletedStepPulseIdx = null;
     let dwellTickerId = null;
+    let resumeReminderDismissed = false;
+    let expiryAlertToastShown = false;
+    let purgeHandledForKey = "";
+
+    function updatePurgeStatusUI(state, detail = "", chipText = "") {
+      if (!purgeStatusBar || !purgeStatusTitle || !purgeStatusDetail || !purgeStatusChip) return;
+      purgeStatusBar.classList.toggle("purged", state === "PURGED");
+
+      if (state === "PURGED") {
+        purgeStatusTitle.textContent = "AUTO-PURGE CLEANUP: EXPIRED KEY DELETED";
+        purgeStatusDetail.textContent = detail || "Expired key removed from codexKeys & logged in keysExpiredAutoDeleted.";
+        purgeStatusChip.textContent = chipText || "PURGED ✓";
+      } else if (state === "REVOKED") {
+        purgeStatusTitle.textContent = "KEY REVOKED: ACCESS INVALIDATED";
+        purgeStatusDetail.textContent = detail || "Key revoked by backend enforcement. Complete checkpoints for a new 24h key.";
+        purgeStatusChip.textContent = chipText || "REVOKED";
+      } else if (state === "ACTIVE_LOCK") {
+        purgeStatusTitle.textContent = "AUTO-PURGE CLEANUP: ARMED (24H)";
+        purgeStatusDetail.textContent = detail || "1 active key per user enforced. Will auto-delete from database upon expiry.";
+        purgeStatusChip.textContent = chipText || "ARMED • 24H";
+      } else {
+        purgeStatusTitle.textContent = "AUTO-PURGE CLEANUP: ACTIVE";
+        purgeStatusDetail.textContent = detail || "Expired keys auto-delete from codexKeys so database stays clean.";
+        purgeStatusChip.textContent = chipText || "AUTO-DELETE ON EXPIRY";
+      }
+    }
+
+    function pushToast(message, type = "info", tag = "INFO", durationMs = 3200) {
+      if (!toastStack) return;
+      while (toastStack.children.length >= 4) {
+        toastStack.removeChild(toastStack.firstElementChild);
+      }
+
+      const item = document.createElement("div");
+      item.className = `toast-item ${type}`;
+
+      const body = document.createElement("div");
+      const badge = document.createElement("span");
+      badge.className = "toast-badge";
+      badge.textContent = tag;
+
+      const text = document.createElement("div");
+      text.textContent = message;
+
+      body.appendChild(badge);
+      body.appendChild(text);
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "toast-close";
+      closeBtn.setAttribute("aria-label", "Dismiss toast");
+      closeBtn.textContent = "X";
+
+      const removeToast = () => {
+        if (!item.parentNode) return;
+        item.classList.add("leaving");
+        setTimeout(() => {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 220);
+      };
+
+      closeBtn.addEventListener("click", removeToast);
+      item.appendChild(body);
+      item.appendChild(closeBtn);
+      toastStack.appendChild(item);
+
+      if (durationMs > 0) {
+        setTimeout(removeToast, durationMs);
+      }
+    }
+
+    function setStatus(msg, toastType = null, toastTag = "NOTICE") {
+      statusMsg.textContent = msg;
+      if (toastType) {
+        pushToast(msg, toastType, toastTag);
+      }
+    }
 
     function setBackendStatus(mode) {
       if (!backendStatusPill || !backendStatusText) return;
@@ -2112,6 +2573,7 @@
       } catch (_) {}
       syncSoundButton();
       if (!bgVideo.muted) playTone(740, 0.1);
+      pushToast(!bgVideo.muted ? "Background sound enabled." : "Background sound muted.", "info", "AUDIO");
     }
 
     soundBtn.addEventListener("click", toggleVideoSound);
@@ -2136,6 +2598,7 @@
 
     const keysGeneratedStat = document.getElementById("keysGeneratedStat");
     const keysRedeemedStat = document.getElementById("keysRedeemedStat");
+    const keysExpiredAutoDeletedStat = document.getElementById("keysExpiredAutoDeletedStat");
     const keyStatusStatText = document.getElementById("keyStatusStatText");
     const formatPreviewBar = document.getElementById("formatPreviewBar");
     const keyStatusTag = document.getElementById("keyStatusTag");
@@ -2204,6 +2667,10 @@
         h ^= (h >>> 13);
       }
       return (h >>> 0).toString(16).padStart(8, "0");
+    }
+
+    function generateNonce() {
+      return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     }
 
     function computeDynamicTamperSig(payloadObj, customBucket = null) {
@@ -2378,10 +2845,10 @@
           try {
             await navigator.clipboard.writeText(entry.key);
             copyBtn.textContent = "COPIED";
-            statusMsg.textContent = `Copied ${entry.key} from key history!`;
+            setStatus(`Copied ${entry.key} from key history!`, "success", "COPIED");
             setTimeout(() => { copyBtn.textContent = "COPY"; }, 1400);
           } catch (_) {
-            statusMsg.textContent = "Unable to copy key automatically.";
+            setStatus("Unable to copy key automatically.", "warn", "COPY ERROR");
           }
         };
 
@@ -2409,13 +2876,71 @@
         localStorage.removeItem(KEY_HISTORY_STORAGE_KEY);
       } catch (_) {}
       renderKeyHistory();
-      statusMsg.textContent = "Cleared local key history log.";
+      setStatus("Cleared local key history log.", "info", "HISTORY");
     });
 
-    function triggerTamperReset(reasonMessage) {
-      if (isLockedByActiveKey) return;
-      devToolsTamperCount += 1;
-      suspiciousStrikeCount += 1;
+    function runKeyFormatCheck(rawInput) {
+      const normalized = String(rawInput || "").trim().toUpperCase();
+      if (!normalized) {
+        keyTesterResult.className = "validator-result invalid";
+        keyTesterResult.textContent = "Empty input — paste a key in CODEX-24H-XXXXXXXX-XXXX format.";
+        pushToast("Enter a key first to validate format.", "warn", "VALIDATOR");
+        return;
+      }
+
+      if (!KEY_REGEX.test(normalized)) {
+        keyTesterResult.className = "validator-result invalid";
+        keyTesterResult.textContent = `INVALID FORMAT: "${normalized}" does not match CODEX-24H-XXXXXXXX-XXXX (8 hex + 4 hex chars).`;
+        pushToast("Invalid key format detected.", "warn", "VALIDATOR");
+        return;
+      }
+
+      const nowSec = Math.floor(Date.now() / 1000);
+      const matchedHistory = keyHistoryEntries.find((item) => item.key.toUpperCase() === normalized);
+      const saved = getSavedKeyRecord();
+
+      let stateNote = "Valid syntax. Not found in local history (server check required for live status).";
+      if (revokedKeySet.has(normalized)) {
+        stateNote = "Valid syntax • Status: REVOKED.";
+      } else if (saved && saved.key.toUpperCase() === normalized) {
+        const left = Number(saved.expiresAt) - nowSec;
+        stateNote = left > 0
+          ? `Valid syntax • ACTIVE locally (${formatHMS(left)} remaining).`
+          : "Valid syntax • EXPIRED locally.";
+      } else if (matchedHistory) {
+        const left = Number(matchedHistory.expiresAt) - nowSec;
+        stateNote = left > 0
+          ? `Valid syntax • Found in history (ACTIVE • ${formatHMS(left)} left).`
+          : "Valid syntax • Found in history (EXPIRED).";
+      }
+
+      keyTesterResult.className = "validator-result valid";
+      keyTesterResult.textContent = `VALID FORMAT: ${normalized} — ${stateNote}`;
+      pushToast(`Key format valid: ${normalized}`, "success", "VALID KEY");
+    }
+
+    validateKeyBtn.addEventListener("click", () => {
+      runKeyFormatCheck(keyTesterInput.value);
+    });
+
+    keyTesterInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runKeyFormatCheck(keyTesterInput.value);
+      }
+    });
+
+    fillSampleKeyBtn.addEventListener("click", () => {
+      const saved = getSavedKeyRecord();
+      const genText = generatedKeyText.textContent;
+      const sample = (saved && saved.key)
+        ? saved.key
+        : (genText && genText !== "-" ? genText : "CODEX-24H-A1B2C3D4-9E8F");
+      keyTesterInput.value = sample;
+      runKeyFormatCheck(sample);
+    });
+
+    function clearCheckpointStorageAndState(statusText = "") {
       if (timerId) {
         clearInterval(timerId);
         timerId = null;
@@ -2425,6 +2950,10 @@
       timerAnchorPerf = 0;
       currentStep = 0;
       remaining = STEP_CONFIG[0].seconds;
+      resumeReminderDismissed = false;
+      highlightedStepIdx = null;
+      focusPanelStepIdx = null;
+
       ytStepState.forEach((s) => {
         s.opened = false;
         s.openedAt = 0;
@@ -2435,11 +2964,40 @@
         s.subscribed = false;
         s.startedAt = 0;
         s.completedAt = 0;
+        s.proofNonce = generateNonce();
       });
+
       try {
         localStorage.removeItem(YT_STEPS_STORAGE_KEY);
         localStorage.removeItem(FLOW_STATE_STORAGE_KEY);
       } catch (_) {}
+
+      if (resumeReminderBanner) {
+        resumeReminderBanner.classList.remove("show");
+      }
+
+      if (!isLockedByActiveKey && !isServerBlocked) {
+        verifiedBtn.disabled = true;
+        verifiedBtn.classList.remove("ready");
+        verifiedBtn.textContent = "VERIFIED";
+      }
+
+      if (statusText) {
+        statusMsg.textContent = statusText;
+      }
+    }
+
+    function resetCheckpointsForNewCycle(reasonMsg = "") {
+      clearCheckpointStorageAndState(
+        reasonMsg || "Checkpoint 1 locked — open YouTube, Like, Comment, and Subscribe to start."
+      );
+    }
+
+    function triggerTamperReset(reasonMessage) {
+      if (isLockedByActiveKey) return;
+      devToolsTamperCount += 1;
+      suspiciousStrikeCount += 1;
+      clearCheckpointStorageAndState();
       renderSteps();
       openWarningPopup(
         reasonMessage,
@@ -2458,7 +3016,7 @@
         devToolsFlagged = true;
         devToolsTamperCount += 1;
         suspiciousStrikeCount += 1;
-        statusMsg.textContent = "Anti-tamper & anti-bot monitor active: keep browser window normal while completing checkpoints.";
+        setStatus("Anti-tamper & anti-bot monitor active: keep browser window normal while completing checkpoints.", "warn", "GUARD");
       } else if (!dockedOpen) {
         devToolsFlagged = false;
       }
@@ -2479,48 +3037,69 @@
       if (!keyStatusStatText || !keyStatusTag) return;
       if (mode === "LOCKED") {
         keyStatusStatText.textContent = "LOCKED (24H)";
-        keyStatusTag.textContent = "ACTIVE KEY LOCKED • 24H";
+        keyStatusTag.textContent = "1 ACTIVE KEY / USER • 24H";
         if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Active key in use — new key blocked until expiry";
         if (formatPreviewBar) formatPreviewBar.classList.add("locked-state");
       } else if (mode === "EXPIRED") {
         keyStatusStatText.textContent = "EXPIRED";
-        keyStatusTag.textContent = "24H KEY • EXPIRED";
-        if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Previous 24h key expired — ready to generate new";
-        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state");
+        keyStatusTag.textContent = "24H KEY • EXPIRED & PURGED";
+        if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Expired key auto-purged — watch YT for new key";
+        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state", "expiring-soon");
       } else if (mode === "REVOKED") {
         keyStatusStatText.textContent = "REVOKED";
         keyStatusTag.textContent = "KEY REVOKED BY SERVER";
         if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Key revoked — complete checkpoints for a new 24h key";
-        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state");
+        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state", "expiring-soon");
       } else if (mode === "PAUSED") {
         keyStatusStatText.textContent = "PAUSED";
         keyStatusTag.textContent = "PAUSED BY ADMIN";
         if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Key generation temporarily paused";
-        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state");
+        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state", "expiring-soon");
       } else if (mode === "READY_VERIFY") {
         keyStatusStatText.textContent = "READY TO CLAIM";
         keyStatusTag.textContent = "4/4 DONE • CLAIM 24H KEY";
         if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Click VERIFIED to issue your 24h key";
-        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state");
+        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state", "expiring-soon");
       } else if (mode === "IN_PROGRESS") {
         keyStatusStatText.textContent = "IN PROGRESS";
         keyStatusTag.textContent = "24H KEY • IN PROGRESS";
         if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "Complete checkpoints to unlock 24h key";
-        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state");
+        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state", "expiring-soon");
       } else {
         keyStatusStatText.textContent = "READY";
         keyStatusTag.textContent = "24H KEY • READY FOR LOGIN";
-        if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "24-hour validity after 4 checkpoints";
-        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state");
+        if (keyStatusSubHint) keyStatusSubHint.textContent = detailText || "24-hour validity • 1 active key per user";
+        if (formatPreviewBar) formatPreviewBar.classList.remove("locked-state", "expiring-soon");
       }
       syncResetButtonState();
+    }
+
+    function syncExpiryAlertThreshold(leftSec) {
+      if (!expiryAlertBox || !expiryAlertText) return;
+      const isSoon = isLockedByActiveKey && leftSec > 0 && leftSec <= EXPIRY_ALERT_THRESHOLD_SEC;
+
+      expiryAlertBox.classList.toggle("show", isSoon);
+      if (lockBanner) lockBanner.classList.toggle("expiring-soon", isSoon);
+      if (formatPreviewBar) formatPreviewBar.classList.toggle("expiring-soon", isSoon);
+
+      if (isSoon) {
+        expiryAlertText.textContent = `Only ${formatHMS(leftSec)} left on your active 24h key! Once expired, it auto-deletes from database and checkpoints will reset for a new key.`;
+        if (!expiryAlertToastShown) {
+          expiryAlertToastShown = true;
+          pushToast(`Expiry Alert: Less than 1 hour left (${formatHMS(leftSec)}) on your active 24h key.`, "warn", "EXPIRY SOON", 4500);
+        }
+      } else if (leftSec > EXPIRY_ALERT_THRESHOLD_SEC) {
+        expiryAlertToastShown = false;
+      }
     }
 
     let statsCache = {
       generated: 0,
       redeemed: 0,
+      keysExpiredAutoDeleted: 0,
       redeemedKeyList: [],
       countedGeneratedKeyList: [],
+      countedPurgedKeyList: [],
     };
 
     function loadLocalStats() {
@@ -2535,8 +3114,10 @@
         statsCache = {
           generated: Math.max(0, Math.floor(Number(parsed.data.generated || 0))),
           redeemed: Math.max(0, Math.floor(Number(parsed.data.redeemed || 0))),
+          keysExpiredAutoDeleted: Math.max(0, Math.floor(Number(parsed.data.keysExpiredAutoDeleted || 0))),
           redeemedKeyList: Array.isArray(parsed.data.redeemedKeyList) ? parsed.data.redeemedKeyList.slice(-100) : [],
           countedGeneratedKeyList: Array.isArray(parsed.data.countedGeneratedKeyList) ? parsed.data.countedGeneratedKeyList.slice(-100) : [],
+          countedPurgedKeyList: Array.isArray(parsed.data.countedPurgedKeyList) ? parsed.data.countedPurgedKeyList.slice(-100) : [],
         };
       } catch (_) {}
     }
@@ -2551,14 +3132,20 @@
     function applyStatsDisplay() {
       keysGeneratedStat.textContent = Math.max(0, Math.floor(statsCache.generated)).toLocaleString();
       keysRedeemedStat.textContent = Math.max(0, Math.floor(statsCache.redeemed)).toLocaleString();
+      if (keysExpiredAutoDeletedStat) {
+        keysExpiredAutoDeletedStat.textContent = Math.max(0, Math.floor(statsCache.keysExpiredAutoDeleted)).toLocaleString();
+      }
     }
 
-    function syncStatsWithServerAndKey(serverGen, serverRedeemed, activeKeyStr) {
+    function syncStatsWithServerAndKey(serverGen, serverRedeemed, activeKeyStr, serverExpiredDeleted = null) {
       const sGen = (serverGen !== undefined && serverGen !== null && Number.isFinite(Number(serverGen)))
         ? Math.max(0, Math.floor(Number(serverGen)))
         : null;
       const sRed = (serverRedeemed !== undefined && serverRedeemed !== null && Number.isFinite(Number(serverRedeemed)))
         ? Math.max(0, Math.floor(Number(serverRedeemed)))
+        : null;
+      const sPurged = (serverExpiredDeleted !== undefined && serverExpiredDeleted !== null && Number.isFinite(Number(serverExpiredDeleted)))
+        ? Math.max(0, Math.floor(Number(serverExpiredDeleted)))
         : null;
 
       if (sGen !== null) {
@@ -2566,6 +3153,9 @@
       }
       if (sRed !== null) {
         statsCache.redeemed = Math.max(statsCache.redeemed, sRed);
+      }
+      if (sPurged !== null) {
+        statsCache.keysExpiredAutoDeleted = Math.max(statsCache.keysExpiredAutoDeleted, sPurged);
       }
 
       if (activeKeyStr && typeof activeKeyStr === "string") {
@@ -2577,6 +3167,24 @@
         }
       }
 
+      saveLocalStats();
+      applyStatsDisplay();
+    }
+
+    function recordExpiredAutoDelete(keyStr, serverCount = null) {
+      if (serverCount !== undefined && serverCount !== null && Number.isFinite(Number(serverCount))) {
+        statsCache.keysExpiredAutoDeleted = Math.max(
+          statsCache.keysExpiredAutoDeleted,
+          Math.max(0, Math.floor(Number(serverCount)))
+        );
+      } else if (keyStr && typeof keyStr === "string") {
+        if (!statsCache.countedPurgedKeyList.includes(keyStr)) {
+          statsCache.countedPurgedKeyList.push(keyStr);
+          statsCache.keysExpiredAutoDeleted += 1;
+        }
+      } else {
+        statsCache.keysExpiredAutoDeleted += 1;
+      }
       saveLocalStats();
       applyStatsDisplay();
     }
@@ -2622,15 +3230,17 @@
             revokedKeySet.add(keyStr);
             renderKeyHistory();
             clearSavedKeyRecord();
+            resetCheckpointsForNewCycle("KEY REVOKED by backend! Watch YouTube and complete Checkpoints 1–4 for a new 24h key.");
             renderSavedKeyBanner({ key: keyStr, expiresAt: Math.floor(Date.now() / 1000) }, false, true);
-            statusMsg.textContent = "KEY REVOKED by backend! Complete checkpoints to generate a new 24h key.";
+            setStatus("KEY REVOKED by backend! Checkpoints reset — complete all 4 YT steps for a new 24h key.", "warn", "REVOKED & RESET");
             renderSteps();
             return;
           }
           const sGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
           const sRed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
-          if (sGen !== undefined || sRed !== undefined) {
-            syncStatsWithServerAndKey(sGen, sRed, keyStr);
+          const sPurged = data.keysExpiredAutoDeleted ?? data.expiredAutoDeleted ?? data.purgedCount;
+          if (sGen !== undefined || sRed !== undefined || sPurged !== undefined) {
+            syncStatsWithServerAndKey(sGen, sRed, keyStr, sPurged);
           }
         }
       } catch (_) {
@@ -2676,7 +3286,50 @@
       subscribed: false,
       startedAt: 0,
       completedAt: 0,
+      proofNonce: generateNonce(),
     }));
+
+    function syncResumeReminderBanner(wasRunningOnSave = false) {
+      if (!resumeReminderBanner) return;
+      const hasProgress = !isLockedByActiveKey && currentStep < STEP_CONFIG.length && (
+        currentStep > 0 ||
+        Boolean(timerId) ||
+        wasRunningOnSave ||
+        remaining < STEP_CONFIG[currentStep].seconds ||
+        ytStepState[currentStep]?.opened
+      );
+
+      if (!hasProgress || resumeReminderDismissed) {
+        resumeReminderBanner.classList.remove("show");
+        return;
+      }
+
+      const cpCfg = STEP_CONFIG[currentStep];
+      const remSec = remaining > 0 ? remaining : cpCfg.seconds;
+      resumeReminderBanner.classList.add("show");
+      resumeReminderTitle.textContent = timerId
+        ? "AUTO-RESUMED ACTIVE TIMER"
+        : "REFRESH / RETURN REMINDER";
+      resumeReminderChip.textContent = `${cpCfg.label.toUpperCase()} • ${remSec}s LEFT`;
+      resumeReminderDesc.textContent = timerId
+        ? `Page refreshed while ${cpCfg.label} was running. Countdown automatically resumed (${remSec}s remaining).`
+        : `You left off at ${cpCfg.label} (${remSec}s step). Click below to jump straight to your active checkpoint.`;
+    }
+
+    if (resumeJumpBtn) {
+      resumeJumpBtn.addEventListener("click", () => {
+        if (currentStep < STEP_CONFIG.length) {
+          focusNextAction(currentStep);
+        }
+      });
+    }
+
+    if (resumeDismissBtn) {
+      resumeDismissBtn.addEventListener("click", () => {
+        resumeReminderDismissed = true;
+        resumeReminderBanner.classList.remove("show");
+      });
+    }
 
     function saveFlowState(running = Boolean(timerId)) {
       try {
@@ -2709,10 +3362,11 @@
         const p = parsed.payload;
         const safeStep = Math.max(0, Math.min(STEP_CONFIG.length, Math.floor(Number(p.currentStep || 0))));
         currentStep = safeStep;
+        const wasRunning = Boolean(p.running);
 
         if (currentStep < STEP_CONFIG.length) {
           const maxSec = STEP_CONFIG[currentStep].seconds;
-          if (p.running && Number(p.stepEndTimestamp) > 0) {
+          if (wasRunning && Number(p.stepEndTimestamp) > 0) {
             const leftSec = Math.ceil((Number(p.stepEndTimestamp) - Date.now()) / 1000);
             if (leftSec <= 0) {
               ytStepState[currentStep].completedAt = Date.now();
@@ -2736,6 +3390,8 @@
         } else {
           remaining = 0;
         }
+
+        syncResumeReminderBanner(wasRunning);
       } catch (_) {}
     }
 
@@ -2743,38 +3399,17 @@
       if (isRapidClickAbuse()) return;
       if (isLockedByActiveKey) {
         openWarningPopup(
-          "Safe reset is blocked while an active 24h key is locked! Wait for the active key to expire.",
-          ["ACTIVE 24H KEY LOCKED"],
+          "Safe reset is blocked while an active 24h key is locked! Only 1 active key per user is allowed until expiry.",
+          ["1 ACTIVE KEY PER USER"],
           null,
           "SAFE RESET BLOCKED"
         );
         return;
       }
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
-      stepEndTimestamp = 0;
-      timerAnchorWall = 0;
-      timerAnchorPerf = 0;
-      currentStep = 0;
-      remaining = STEP_CONFIG[0].seconds;
-      ytStepState.forEach((s) => {
-        s.opened = false;
-        s.openedAt = 0;
-        s.leftPageAt = 0;
-        s.returnedFromYt = false;
-        s.liked = false;
-        s.commented = false;
-        s.subscribed = false;
-        s.startedAt = 0;
-        s.completedAt = 0;
-      });
-      saveYtSteps();
-      saveFlowState(false);
+      resetCheckpointsForNewCycle();
       playTone(440, 0.1);
       renderSteps();
-      statusMsg.textContent = "Checkpoints safely reset to Checkpoint 1. Click OPEN YT to begin.";
+      setStatus("Checkpoints safely reset to Checkpoint 1. Click OPEN YT to begin.", "info", "RESET");
     });
 
     function detectTimeDrift(nowWall, nowPerf) {
@@ -2840,16 +3475,19 @@
         } else {
           renderSteps();
         }
+        syncResumeReminderBanner(Boolean(timerId));
       }
     });
 
     window.addEventListener("online", () => {
       loadServerStatus();
       checkExistingKeyLock();
+      pushToast("Connection restored — syncing backend status.", "info", "ONLINE");
     });
 
     window.addEventListener("offline", () => {
       setBackendStatus("offline");
+      pushToast("Offline mode active — using local saved state.", "warn", "OFFLINE");
     });
 
     function updateSegmentedCheckpoints() {
@@ -2930,7 +3568,7 @@
       warnModalCard.style.animation = "none";
       void warnModalCard.offsetWidth;
       warnModalCard.style.animation = "popupSlam10k 0.42s cubic-bezier(0.22, 1, 0.36, 1) both, warnShake 0.45s 0.06s ease both, modalBorderPulse 1.8s 0.45s infinite ease-in-out";
-      statusMsg.textContent = message;
+      setStatus(message, "warn", "ALERT");
       playTone(240, 0.14);
     }
 
@@ -2978,6 +3616,7 @@
         historyCount: keyHistoryEntries.length,
         keysGenerated: statsCache.generated,
         keysRedeemed: statsCache.redeemed,
+        keysExpiredAutoDeleted: statsCache.keysExpiredAutoDeleted,
         tabSwitchCount,
         driftIncidentCount,
         devToolsTamperCount,
@@ -3047,6 +3686,7 @@
           ytStepState[idx].subscribed = Boolean(item.subscribed);
           ytStepState[idx].startedAt = Number(item.startedAt || 0);
           ytStepState[idx].completedAt = Number(item.completedAt || 0);
+          ytStepState[idx].proofNonce = typeof item.proofNonce === "string" && item.proofNonce ? item.proofNonce : generateNonce();
         });
       } catch (_) {}
     }
@@ -3119,6 +3759,7 @@
       if (!st.openedAt) st.openedAt = Date.now();
       saveYtSteps();
       saveFlowState(Boolean(timerId));
+      syncResumeReminderBanner(Boolean(timerId));
       focusNextAction(idx);
       renderSteps();
     }
@@ -3169,8 +3810,17 @@
 
         const serverGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
         const serverRedeemed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
+        const serverPurged = data.keysExpiredAutoDeleted ?? data.expiredAutoDeleted ?? data.purgedCount;
         const saved = getSavedKeyRecord();
-        syncStatsWithServerAndKey(serverGen, serverRedeemed, saved ? saved.key : "");
+        syncStatsWithServerAndKey(serverGen, serverRedeemed, saved ? saved.key : "", serverPurged);
+
+        if (!isLockedByActiveKey && purgeHandledForKey === "") {
+          updatePurgeStatusUI(
+            "ACTIVE",
+            `Expired keys auto-delete from codexKeys (${statsCache.keysExpiredAutoDeleted} purged total).`,
+            "AUTO-DELETE ON EXPIRY"
+          );
+        }
 
         if (data.announcementEnabled && data.announcement) {
           announcementText.textContent = String(data.announcement);
@@ -3185,7 +3835,7 @@
           verifiedBtn.disabled = true;
           verifiedBtn.classList.remove("ready");
           verifiedBtn.textContent = "KEY GEN PAUSED";
-          statusMsg.textContent = "Key generation is temporarily paused by admin.";
+          setStatus("Key generation is temporarily paused by admin.", "warn", "PAUSED");
         }
       } catch (_) {
         setBackendStatus("offline");
@@ -3237,11 +3887,57 @@
       } catch (_) {}
     }
 
+    async function requestBackendExpiryPurge(keyStr, expiresAtSec) {
+      if (!keyStr) return;
+      if (purgeHandledForKey === keyStr) return;
+      purgeHandledForKey = keyStr;
+
+      recordExpiredAutoDelete(keyStr);
+      updatePurgeStatusUI(
+        "PURGED",
+        `Expired key ${keyStr} auto-deleted from codexKeys (${statsCache.keysExpiredAutoDeleted} purged).`,
+        "PURGED ✓"
+      );
+
+      if (!navigator.onLine) {
+        setBackendStatus("offline");
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/check-key", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            key: keyStr,
+            clientNowSec: Math.floor(Date.now() / 1000),
+            expiredAt: Number(expiresAtSec || Math.floor(Date.now() / 1000)),
+            autoPurgeExpired: true,
+            validationSig: computeDynamicTamperSig({ key: keyStr, action: "purge_expired" }),
+          }),
+        });
+        const data = await res.json();
+        if (res.ok && data) {
+          setBackendStatus("online");
+          const sGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
+          const sRed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
+          const sPurged = data.keysExpiredAutoDeleted ?? data.expiredAutoDeleted ?? data.purgedCount;
+          syncStatsWithServerAndKey(sGen, sRed, keyStr, sPurged);
+          updatePurgeStatusUI(
+            "PURGED",
+            `Expired key ${keyStr} auto-purged in backend (${statsCache.keysExpiredAutoDeleted} total deleted).`,
+            "PURGED ✓"
+          );
+        }
+      } catch (_) {
+        setBackendStatus("offline");
+      }
+    }
+
     function renderSavedKeyBanner(record, isExpired, isRevoked = false) {
       if (!record || !record.key) {
-        lockBanner.classList.remove("show");
-        lockBanner.classList.remove("expired");
-        lockBanner.classList.remove("revoked");
+        lockBanner.classList.remove("show", "expired", "revoked", "expiring-soon");
+        syncExpiryAlertThreshold(0);
         if (!isServerBlocked) {
           updateKeyStatusOverview(currentStep >= STEP_CONFIG.length ? "READY_VERIFY" : (currentStep > 0 || timerId ? "IN_PROGRESS" : "READY"));
         }
@@ -3256,49 +3952,53 @@
         revokedKeySet.add(record.key);
         renderKeyHistory();
         isLockedByActiveKey = false;
+        syncExpiryAlertThreshold(0);
         if (lockInterval) {
           clearInterval(lockInterval);
           lockInterval = null;
         }
-        updateKeyStatusOverview("REVOKED", "Key was revoked by backend");
+        clearSavedKeyRecord();
+        resetCheckpointsForNewCycle();
+        updatePurgeStatusUI(
+          "REVOKED",
+          `Key ${record.key} was revoked by backend enforcement. Checkpoints reset — complete all 4 YT steps for a new 24h key.`,
+          "REVOKED"
+        );
+        updateKeyStatusOverview("REVOKED", "Key revoked — complete checkpoints for a new 24h key");
         stepsContainer.classList.remove("locked");
-        lockBanner.classList.remove("expired");
+        lockBanner.classList.remove("expired", "expiring-soon");
         lockBanner.classList.add("revoked");
         keyRecordTitle.textContent = "KEY REVOKED";
         if (keyRecordBadge) keyRecordBadge.textContent = "REVOKED";
-        keyRecordSub.textContent = "This key has been revoked. Complete all 4 checkpoints below to generate a new 24h key:";
+        keyRecordSub.textContent = "This key has been revoked. Watch YouTube and complete Checkpoints 1–4 below for a new 24h key:";
         lockCountdown.textContent = "REVOKED (INACTIVE)";
         if (lockProgressFill) lockProgressFill.style.width = "0%";
-
-        if (!timerId && !isServerBlocked) {
-          const allDone = currentStep >= STEP_CONFIG.length;
-          verifiedBtn.textContent = "VERIFIED";
-          verifiedBtn.disabled = !allDone;
-          verifiedBtn.classList.toggle("ready", allDone);
-        }
       } else if (isExpired) {
         renderKeyHistory();
         isLockedByActiveKey = false;
-        updateKeyStatusOverview("EXPIRED", `Expired on ${expDateStr}`);
+        syncExpiryAlertThreshold(0);
+        clearSavedKeyRecord();
+        resetCheckpointsForNewCycle();
+        requestBackendExpiryPurge(record.key, record.expiresAt);
+        updateKeyStatusOverview("EXPIRED", `Expired on ${expDateStr} • Checkpoints reset for new 24h key`);
         stepsContainer.classList.remove("locked");
-        lockBanner.classList.remove("revoked");
+        lockBanner.classList.remove("revoked", "expiring-soon");
         lockBanner.classList.add("expired");
-        keyRecordTitle.textContent = "KEY EXPIRED";
-        if (keyRecordBadge) keyRecordBadge.textContent = "EXPIRED";
-        keyRecordSub.textContent = `Your previous key expired on ${expDateStr}. Complete checkpoints below to generate a new 24h key:`;
+        keyRecordTitle.textContent = "KEY EXPIRED (AUTO-DELETED)";
+        if (keyRecordBadge) keyRecordBadge.textContent = "PURGED";
+        keyRecordSub.textContent = `Expired on ${expDateStr} and auto-purged. Checkpoints reset — watch YouTube and complete Checkpoints 1–4 for a new 24h key:`;
         lockCountdown.textContent = "EXPIRED (00h 00m 00s)";
         if (lockProgressFill) lockProgressFill.style.width = "0%";
-
-        if (!timerId && !isServerBlocked) {
-          const allDone = currentStep >= STEP_CONFIG.length;
-          verifiedBtn.textContent = "VERIFIED";
-          verifiedBtn.disabled = !allDone;
-          verifiedBtn.classList.toggle("ready", allDone);
-        }
       } else {
         addKeyToHistory(record.key, Number(record.expiresAt));
         isLockedByActiveKey = true;
-        updateKeyStatusOverview("LOCKED", `Locked until ${expDateStr}`);
+        if (resumeReminderBanner) resumeReminderBanner.classList.remove("show");
+        updatePurgeStatusUI(
+          "ACTIVE_LOCK",
+          `1 active key per user enforced until ${expDateStr}. Auto-deletes upon expiry.`,
+          "ARMED • 24H"
+        );
+        updateKeyStatusOverview("LOCKED", `1 active key enforced until ${expDateStr}`);
         keyBox.classList.remove("show");
         if (timerId) {
           clearInterval(timerId);
@@ -3306,11 +4006,10 @@
           stepEndTimestamp = 0;
         }
         stepsContainer.classList.add("locked");
-        lockBanner.classList.remove("expired");
-        lockBanner.classList.remove("revoked");
-        keyRecordTitle.textContent = "ACTIVE KEY LOCKED";
-        if (keyRecordBadge) keyRecordBadge.textContent = "24H LOCK ACTIVE";
-        keyRecordSub.textContent = `Active until ${expDateStr}. New key generation is locked until expiry:`;
+        lockBanner.classList.remove("expired", "revoked");
+        keyRecordTitle.textContent = "ACTIVE KEY LOCKED (1 PER USER)";
+        if (keyRecordBadge) keyRecordBadge.textContent = "1 ACTIVE KEY / USER";
+        keyRecordSub.textContent = `Active until ${expDateStr}. Only 1 active key per user is allowed until expiry:`;
         verifiedBtn.disabled = true;
         verifiedBtn.classList.remove("ready");
         verifiedBtn.textContent = "KEY ACTIVE (LOCKED)";
@@ -3336,7 +4035,7 @@
           clearInterval(lockInterval);
           lockInterval = null;
           renderSavedKeyBanner(record, true, false);
-          statusMsg.textContent = "KEY EXPIRED! Your last key is still shown above—complete checkpoints for a new 24h key.";
+          setStatus("KEY EXPIRED & auto-deleted! Checkpoints reset — watch YouTube and complete all 4 steps again.", "warn", "EXPIRED & RESET");
           renderSteps();
           return;
         }
@@ -3345,8 +4044,9 @@
         if (lockProgressFill) lockProgressFill.style.width = `${pct}%`;
 
         renderSavedKeyBanner(record, false, false);
+        syncExpiryAlertThreshold(left);
         lockCountdown.textContent = formatHMS(left);
-        statusMsg.textContent = `Key active until ${new Date(Number(record.expiresAt) * 1000).toLocaleString()}.`;
+        statusMsg.textContent = `1 active key enforced until ${new Date(Number(record.expiresAt) * 1000).toLocaleString()}.`;
       };
 
       updateLockTick();
@@ -3363,7 +4063,7 @@
       const nowSec = Math.floor(Date.now() / 1000);
       if (Number(saved.expiresAt) <= nowSec) {
         renderSavedKeyBanner(saved, true, false);
-        statusMsg.textContent = "KEY EXPIRED! Your previous key is still displayed above.";
+        setStatus("KEY EXPIRED & auto-purged! Checkpoints reset — watch YouTube and complete all 4 steps again.", "warn", "EXPIRED & RESET");
         renderSteps();
         return;
       }
@@ -3381,6 +4081,8 @@
           body: JSON.stringify({
             key: saved.key,
             clientNowSec: nowSec,
+            enforceSingleActive: true,
+            autoPurgeExpired: true,
             validationSig: computeDynamicTamperSig({ key: saved.key, nowSec }),
           }),
         });
@@ -3389,18 +4091,18 @@
           setBackendStatus("online");
           const sGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
           const sRed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
-          syncStatsWithServerAndKey(sGen, sRed, saved.key);
+          const sPurged = data.keysExpiredAutoDeleted ?? data.expiredAutoDeleted ?? data.purgedCount;
+          syncStatsWithServerAndKey(sGen, sRed, saved.key, sPurged);
         }
         if (res.ok && data && data.revoked) {
-          clearSavedKeyRecord();
           renderSavedKeyBanner(saved, false, true);
-          statusMsg.textContent = "KEY REVOKED by backend! Complete checkpoints to generate a new 24h key.";
+          setStatus("KEY REVOKED by backend! Checkpoints reset — complete all 4 YT steps for a new 24h key.", "warn", "REVOKED & RESET");
           renderSteps();
         } else if (res.ok && data && data.active && Number(data.expiresAt) > nowSec) {
           startKeyWatcher({ key: saved.key, expiresAt: Number(data.expiresAt) });
         } else {
           renderSavedKeyBanner(saved, true, false);
-          statusMsg.textContent = "KEY EXPIRED or inactive. Your previous key is still shown above.";
+          setStatus("KEY EXPIRED & auto-purged! Checkpoints reset — watch YouTube and complete all 4 steps again.", "warn", "EXPIRED & RESET");
           renderSteps();
         }
       } catch (_) {
@@ -3470,6 +4172,7 @@
                   : `Locked — Missing: ${getMissingForStep(idx).join(", ")}`
                 : `Locked (${st.seconds}s step • Finish previous checkpoint first)`
           }</div>
+          <div class="step-hint">${st.hint}</div>
           ${dwellBadgeHtml}
         `;
 
@@ -3564,7 +4267,7 @@
           openLink.onclick = () => {
             if (!isCurrent) return;
             markStepYtOpened(idx);
-            statusMsg.textContent = `${st.label} YouTube opened — watch/interact (4s min dwell), then check Like, Comment, and Subscribe.`;
+            setStatus(`${st.label} YouTube opened — watch/interact (4s min dwell), then check Like, Comment, and Subscribe.`, "info", st.label.toUpperCase());
           };
 
           ytHead.appendChild(ytLabel);
@@ -3667,6 +4370,7 @@
       verifiedBtn.disabled = !allDone;
       verifiedBtn.classList.toggle("ready", allDone);
       if (allDone) {
+        if (resumeReminderBanner) resumeReminderBanner.classList.remove("show");
         updateKeyStatusOverview("READY_VERIFY");
         statusMsg.textContent = "All 4 checkpoints completed! Click VERIFIED to generate your 24h key.";
       } else if (timerId || currentStep > 0) {
@@ -3697,13 +4401,16 @@
         const nextIdx = currentStep;
         remaining = STEP_CONFIG[nextIdx].seconds;
         saveFlowState(false);
-        statusMsg.textContent = `Completed ${stepObj.label}! Next: ${STEP_CONFIG[nextIdx].label} — click OPEN YT first.`;
+        syncResumeReminderBanner(false);
+        setStatus(`Completed ${stepObj.label}! Next: ${STEP_CONFIG[nextIdx].label} — click OPEN YT first.`, "success", "STEP DONE");
         jumpAndHighlightStep(nextIdx);
       } else {
         remaining = 0;
         saveFlowState(false);
+        syncResumeReminderBanner(false);
         triggerConfettiBurst(26);
         renderSteps();
+        pushToast("All 4 checkpoints finished! Click VERIFIED to claim your 24h key.", "success", "ALL DONE");
         verifiedBtn.scrollIntoView({ behavior: "smooth", block: "center" });
         try { verifiedBtn.focus({ preventScroll: true }); } catch (_) {}
       }
@@ -3781,7 +4488,8 @@
       }
       stepEndTimestamp = Date.now() + remaining * 1000;
       saveFlowState(true);
-      statusMsg.textContent = `${stepObj.label} in progress... ${remaining}s left.`;
+      syncResumeReminderBanner(true);
+      setStatus(`${stepObj.label} in progress... ${remaining}s left.`, "info", "TIMER STARTED");
       playTone(620, 0.09);
       renderSteps();
       resumeRunningTimer(stepObj, stepIdx);
@@ -3792,14 +4500,19 @@
       if (currentStep < STEP_CONFIG.length || isLockedByActiveKey || isServerBlocked) return;
 
       for (let i = 0; i < STEP_CONFIG.length; i += 1) {
-        if (!isStepYtComplete(i) || !ytStepState[i].completedAt) {
+        const st = ytStepState[i];
+        const minRequiredMs = Math.max(1000, (STEP_CONFIG[i].seconds - 2) * 1000);
+        const actualElapsed = st.startedAt && st.completedAt ? Math.max(0, st.completedAt - st.startedAt) : 0;
+
+        if (!isStepYtComplete(i) || !st.completedAt || actualElapsed < minRequiredMs) {
+          suspiciousStrikeCount += 1;
           const missing = getMissingForStep(i);
-          if (!ytStepState[i].completedAt) missing.push("Complete Timer");
+          if (!st.completedAt || actualElapsed < minRequiredMs) missing.push("Valid Step Duration");
           openWarningPopup(
-            `${STEP_CONFIG[i].label} is incomplete (${missing.join(", ")}). Complete all checkpoint requirements first.`,
+            `${STEP_CONFIG[i].label} proof check failed (${missing.join(", ")}). Complete all checkpoint requirements properly.`,
             missing,
             i,
-            "VERIFICATION BLOCKED"
+            "ANTI-ABUSE PROOF CHECK"
           );
           return;
         }
@@ -3808,11 +4521,12 @@
       verifiedBtn.disabled = true;
       verifiedBtn.classList.remove("ready");
       verifiedBtn.textContent = "GENERATING...";
-      statusMsg.textContent = "Validating checkpoint proofs & generating unique 24-hour key...";
+      setStatus("Validating checkpoint proofs & enforcing 1 active key per user...", "info", "VERIFYING");
 
       const saved = getSavedKeyRecord();
       const stepProofs = ytStepState.map((s, idx) => ({
         step: idx + 1,
+        proofNonce: s.proofNonce,
         expectedSeconds: STEP_CONFIG[idx].seconds,
         opened: s.opened,
         returnedFromYt: s.returnedFromYt,
@@ -3830,6 +4544,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             verified: true,
+            enforceSingleActive: true,
+            autoPurgeExpired: true,
             existingKey: saved ? saved.key : "",
             stepProofs,
             validationSummary: {
@@ -3845,7 +4561,7 @@
               botLikeIntervalCount,
               humanInteractionSignals,
             },
-            clientProofSig: computeDynamicTamperSig(ytStepState),
+            clientProofSig: computeDynamicTamperSig(stepProofs),
           }),
         });
         const data = await res.json();
@@ -3855,16 +4571,19 @@
           syncStatsWithServerAndKey(null, null, data.activeKey);
           addKeyToHistory(data.activeKey, Number(data.expiresAt));
           startKeyWatcher({ key: data.activeKey, expiresAt: Number(data.expiresAt) });
+          pushToast("1 active key per user enforced — existing active key restored.", "warn", "ACTIVE LOCK");
           return;
         }
 
         if (!res.ok) throw new Error(data.error || "Failed to generate key.");
         setBackendStatus("online");
 
+        purgeHandledForKey = "";
         const serverGen = data.keysGenerated ?? data.totalKeys ?? data.generatedCount;
         const serverRedeemed = data.keysRedeemed ?? data.redeemedCount ?? data.usedKeys;
-        if (serverGen !== undefined || serverRedeemed !== undefined) {
-          syncStatsWithServerAndKey(serverGen, serverRedeemed, data.key || "");
+        const serverPurged = data.keysExpiredAutoDeleted ?? data.expiredAutoDeleted ?? data.purgedCount;
+        if (serverGen !== undefined || serverRedeemed !== undefined || serverPurged !== undefined) {
+          syncStatsWithServerAndKey(serverGen, serverRedeemed, data.key || "", serverPurged);
         } else {
           recordKeyGenerated(data.key || "");
         }
@@ -3872,22 +4591,24 @@
         saveKeyRecord(data.key, data.expiresAt);
         addKeyToHistory(data.key, Number(data.expiresAt));
         generatedKeyText.textContent = data.key;
+        keyTesterInput.value = data.key;
         const expDate = new Date(Number(data.expiresAt) * 1000);
         expiryText.textContent = `Expires at: ${expDate.toLocaleString()}`;
         updateKeyBoxValidityDisplay(Number(data.expiresAt));
         keyBox.classList.add("show");
         triggerConfettiBurst(28);
-        verifiedBtn.textContent = "VERIFIED ✓";
-        statusMsg.textContent = "Unique 24-hour key generated! Tap QUICK COPY + GO TO CODEX LOGIN below.";
+        setStatus("Unique 24-hour key generated! Auto-deletes upon expiry.", "success", "24H KEY READY");
         playTone(980, 0.16);
         startKeyWatcher({ key: data.key, expiresAt: Number(data.expiresAt) });
+        clearCheckpointStorageAndState();
+        renderSteps();
       } catch (err) {
         if (!navigator.onLine) setBackendStatus("offline");
         suspiciousStrikeCount += 1;
         verifiedBtn.disabled = false;
         verifiedBtn.classList.add("ready");
         verifiedBtn.textContent = "VERIFIED";
-        statusMsg.textContent = err.message;
+        setStatus(err.message, "warn", "ERROR");
       }
     });
 
@@ -3899,11 +4620,11 @@
           await navigator.clipboard.writeText(txt);
           btn.textContent = "COPIED";
           if (feedbackMsg) {
-            statusMsg.textContent = feedbackMsg;
+            setStatus(feedbackMsg, "success", "COPIED");
           }
           setTimeout(() => (btn.textContent = defaultLabel || "COPY"), 1500);
         } catch (_) {
-          statusMsg.textContent = "Unable to copy automatically. Please copy manually.";
+          setStatus("Unable to copy automatically. Please copy manually.", "warn", "COPY ERROR");
         }
       });
     }
@@ -3915,10 +4636,10 @@
       try {
         await navigator.clipboard.writeText(combo);
         copyLoaderAndKeyBtn.textContent = "COPIED BOTH ✓";
-        statusMsg.textContent = "Copied Quick Script Loader + 24H Key together!";
+        setStatus("Copied Quick Script Loader + 24H Key together!", "success", "COPIED BOTH");
         setTimeout(() => { copyLoaderAndKeyBtn.textContent = "COPY LOADER + KEY"; }, 1600);
       } catch (_) {
-        statusMsg.textContent = "Unable to copy automatically.";
+        setStatus("Unable to copy automatically.", "warn", "COPY ERROR");
       }
     });
 
@@ -3926,10 +4647,10 @@
       try {
         await navigator.clipboard.writeText(SUPPORT_INFO_STR);
         copySupportInfoBtn.textContent = "COPIED";
-        statusMsg.textContent = "Official support info copied to clipboard!";
+        setStatus("Official support info copied to clipboard!", "success", "SUPPORT INFO");
         setTimeout(() => (copySupportInfoBtn.textContent = "COPY SUPPORT INFO"), 1500);
       } catch (_) {
-        statusMsg.textContent = "Unable to copy support info automatically.";
+        setStatus("Unable to copy support info automatically.", "warn", "COPY ERROR");
       }
     });
 
@@ -3937,10 +4658,10 @@
       try {
         await navigator.clipboard.writeText(buildDiagnosticReport());
         copyDiagReportBtn.textContent = "COPIED ✓";
-        statusMsg.textContent = "Diagnostic report copied! Paste it in Discord or Telegram support.";
+        setStatus("Diagnostic report copied! Paste it in Discord or Telegram support.", "success", "REPORT COPIED");
         setTimeout(() => (copyDiagReportBtn.textContent = "COPY REPORT"), 1500);
       } catch (_) {
-        statusMsg.textContent = "Unable to copy report automatically.";
+        setStatus("Unable to copy report automatically.", "warn", "COPY ERROR");
       }
     });
 
@@ -3953,7 +4674,7 @@
       await recordKeyRedeemed(keyVal);
       playTone(1040, 0.12);
       quickCopyAndGoBtn.textContent = "COPIED ✓ — READY TO PASTE IN CODEX LOGIN";
-      statusMsg.textContent = `Quick-copied ${keyVal}! Open Roblox, run the Quick Script Loader, and paste it in the Codex Login box.`;
+      setStatus(`Quick-copied ${keyVal}! Open Roblox, run the Quick Script Loader, and paste it in the Codex Login box.`, "success", "READY FOR LOGIN");
       setTimeout(() => {
         quickCopyAndGoBtn.textContent = "QUICK COPY + GO TO CODEX LOGIN";
       }, 2600);
